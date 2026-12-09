@@ -15,6 +15,7 @@ import io
 import json
 import math
 import os
+import re
 import sys
 import time
 import zipfile
@@ -269,6 +270,49 @@ def event_calendar(sess):
         return None
 
 
+def next_weekday(d):
+    d = d + dt.timedelta(days=1)
+    while d.weekday() >= 5:
+        d += dt.timedelta(days=1)
+    return d
+
+
+def ban_list(sess, dates):
+    """F&O ban list: securities that cannot take fresh F&O positions on that trade date."""
+    for d in dates:
+        r = get(sess, f"https://nsearchives.nseindia.com/content/fo/fo_secban_{d.strftime('%d%m%Y')}.csv", tries=1)
+        if not r:
+            continue
+        syms = []
+        for ln in r.content.decode("utf-8", "replace").splitlines()[1:]:
+            p = [x.strip().upper() for x in ln.split(",")]
+            if len(p) >= 2 and re.match(r"^[A-Z0-9&\-]+$", p[1]):
+                syms.append(p[1])
+        return {"date": d.isoformat(), "symbols": syms}
+    return None
+
+
+def fii_dii_cash(sess):
+    """FII/FPI and DII net buying in the cash market (Rs crore) for the latest day."""
+    try:
+        sess.get("https://www.nseindia.com/", headers={**HEAD, "Accept": "text/html"}, timeout=30)
+        r = sess.get("https://www.nseindia.com/api/fiidiiTradeReact", headers={**HEAD, "Accept": "application/json"}, timeout=30)
+        if r.status_code != 200:
+            print(f"  FII/DII -> HTTP {r.status_code}")
+            return None
+        out = []
+        for x in r.json():
+            try:
+                net = float(str(x.get("netValue", "")).replace(",", ""))
+            except Exception:
+                net = None
+            out.append({"cat": str(x.get("category", "")).replace("*", "").strip(), "date": x.get("date", ""), "net": net})
+        return out or None
+    except Exception as e:
+        print(f"  FII/DII -> {e}")
+        return None
+
+
 def main():
     sess = requests.Session()
     today = dt.datetime.now(IST).date()
@@ -291,7 +335,7 @@ def main():
     if not fo:
         errors.append("F&O bhavcopy not reachable from GitHub")
     out = {"generated_at": dt.datetime.now(IST).isoformat(timespec="seconds"), "date": day.isoformat() if day else None,
-           "fo": fo, "delivery": None, "breadth": None, "fii": None, "events": None, "errors": errors}
+           "fo": fo, "delivery": None, "breadth": None, "fii": None, "events": None, "ban": None, "fiidii": None, "errors": errors}
     if day:
         r = get(sess, deliv_url(day))
         if r and b"DELIV_PER" in r.content[:400]:
@@ -304,6 +348,12 @@ def main():
         out["fii"] = parse_participant(r.content.decode("utf-8", "replace"), day.isoformat()) if r else None
         if not out["fii"]:
             errors.append("participant OI not available")
+    out["ban"] = ban_list(sess, [next_weekday(today), today])
+    if out["ban"] is None:
+        errors.append("F&O ban list not available")
+    out["fiidii"] = fii_dii_cash(sess)
+    if out["fiidii"] is None:
+        errors.append("FII/DII cash data not available")
     out["events"] = event_calendar(sess)
     if out["events"] is None:
         errors.append("NSE event calendar not reachable")
@@ -316,7 +366,8 @@ def main():
     with open(OUT, "w") as f:
         json.dump(out, f, separators=(",", ":"))
     print(f"Wrote {OUT}: date {out['date']}, {len(fo['rows']) if fo else 0} futures, {len(fo['options']) if fo else 0} option chains, "
-          f"{len(out['delivery'] or {})} delivery rows, FII {'ok' if out['fii'] else 'n/a'}, events {len(out['events'] or [])}")
+          f"{len(out['delivery'] or {})} delivery rows, FII {'ok' if out['fii'] else 'n/a'}, events {len(out['events'] or [])}, "
+          f"ban {len(out['ban']['symbols']) if out['ban'] else 'n/a'}, FII/DII cash {'ok' if out['fiidii'] else 'n/a'}")
     print("Errors:", errors)
     return 0 if fo else 1
 
