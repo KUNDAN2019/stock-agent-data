@@ -280,7 +280,12 @@ def next_weekday(d):
 def ban_list(sess, dates):
     """F&O ban list: securities that cannot take fresh F&O positions on that trade date."""
     for d in dates:
-        r = get(sess, f"https://nsearchives.nseindia.com/content/fo/fo_secban_{d.strftime('%d%m%Y')}.csv", tries=1)
+        r = None
+        for u in (f"https://nsearchives.nseindia.com/archives/fo/sec_ban/fo_secban_{d.strftime('%d%m%Y')}.csv",
+                  f"https://nsearchives.nseindia.com/content/fo/fo_secban_{d.strftime('%d%m%Y')}.csv"):
+            r = get(sess, u, tries=1)
+            if r:
+                break
         if not r:
             continue
         syms = []
