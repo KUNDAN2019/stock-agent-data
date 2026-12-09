@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: "45 13 * * 1-5"   # 19:15 IST, Mon-Fri (NSE files are out by then)
     - cron: "15 15 * * 1-5"   # 20:45 IST retry
+    - cron: "15 1 * * 1-5"    # 06:45 IST, Mon-Fri (today's F&O ban list + backup)
   workflow_dispatch: {}       # "Run workflow" button for a manual test
 
 permissions:
