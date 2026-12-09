@@ -1,0 +1,30 @@
+name: NSE data for Stock Agent
+
+on:
+  schedule:
+    - cron: "45 13 * * 1-5"   # 19:15 IST, Mon-Fri (NSE files are out by then)
+    - cron: "15 15 * * 1-5"   # 20:45 IST retry
+  workflow_dispatch: {}       # "Run workflow" button for a manual test
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Download NSE files and build data/latest.json
+        run: python fetch_nse.py
+      - name: Save the result
+        if: always()
+        run: |
+          git config user.name "stock-agent-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/latest.json || true
+          git diff --cached --quiet || (git commit -m "NSE data $(date -u +%F)" && git push)
