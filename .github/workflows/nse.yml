@@ -1,19 +1,12 @@
 name: NSE data for Stock Agent
 
-# GitHub sometimes delays or skips a scheduled run, so the job is scheduled several times.
-# Extra runs are harmless: fetch_nse.py writes and commits the file only when something changed.
-# Times are UTC (IST = UTC + 5:30), on odd minutes because GitHub is busiest at :00 and :30.
 on:
   schedule:
-    - cron: "37 13 * * 1-5"   # 19:07 IST, Mon-Fri (NSE files for the day are out)
-    - cron: "23 14 * * 1-5"   # 19:53 IST
-    - cron: "17 15 * * 1-5"   # 20:47 IST
-    - cron: "43 16 * * 1-5"   # 22:13 IST
-    - cron: "7 0 * * 1-5"     # 05:37 IST (next morning's F&O ban list + backup)
-    - cron: "13 1 * * 1-5"    # 06:43 IST
-    - cron: "41 1 * * 1-5"    # 07:11 IST
-    - cron: "37 4 10 12 *"    # 10:07 IST on 10 Dec only: one-time test that schedules fire
-  workflow_dispatch: {}       # "Run workflow" button for a manual run
+    - cron: "45 13 * * 1-5"   # 19:15 IST, Mon-Fri: NSE end-of-day files (F&O, delivery, FII, events, holidays, deals)
+    - cron: "15 15 * * 1-5"   # 20:45 IST retry
+    - cron: "5 1 * * 1-5"     # 06:35 IST: GIFT Nifty before the Indian open
+    - cron: "25 1 * * 1-5"    # 06:55 IST: GIFT Nifty again (GitHub schedules can run late)
+  workflow_dispatch: {}       # "Run workflow" button for a manual test (end-of-day mode)
 
 permissions:
   contents: write
@@ -32,12 +25,17 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests
-      - name: Download NSE files and build data/latest.json
+      - name: Pre-market (GIFT Nifty) -> data/premarket.json
+        if: github.event.schedule == '5 1 * * 1-5' || github.event.schedule == '25 1 * * 1-5'
+        run: python fetch_nse.py --premarket
+      - name: End-of-day NSE files -> data/latest.json
+        if: github.event.schedule != '5 1 * * 1-5' && github.event.schedule != '25 1 * * 1-5'
         run: python fetch_nse.py
       - name: Save the result
         if: always()
         run: |
           git config user.name "stock-agent-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A data || true
-          git diff --cached --quiet || (git commit -m "NSE data $(date -u +%F)" && git pull --rebase && git push)
+          git add data/latest.json 2>/dev/null || true
+          git add data/premarket.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "NSE data $(date -u +%F' '%H:%M)" && git pull --rebase && git push)
