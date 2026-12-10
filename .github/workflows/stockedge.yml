@@ -1,0 +1,46 @@
+name: StockEdge NSE data
+
+# NSE end-of-day data for "StockEdge - Intraday Stock Screener and AI" (Google Sheet).
+# Separate from "NSE data for Stock Agent" (nse.yml / fetch_nse.py), which belongs to the other screener.
+# GitHub sometimes delays or skips a scheduled run, so the job is scheduled several times; extra runs are harmless
+# because stockedge_nse.py writes and commits only when something changed. Times are UTC (IST = UTC + 5:30).
+on:
+  schedule:
+    - cron: "37 13 * * 1-5"   # 19:07 IST, Mon-Fri (NSE files for the day are out)
+    - cron: "23 14 * * 1-5"   # 19:53 IST
+    - cron: "17 15 * * 1-5"   # 20:47 IST
+    - cron: "43 16 * * 1-5"   # 22:13 IST
+    - cron: "7 0 * * 1-5"     # 05:37 IST (next morning's F&O ban list + backup)
+    - cron: "13 1 * * 1-5"    # 06:43 IST
+    - cron: "41 1 * * 1-5"    # 07:11 IST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stockedge-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: NSE files -> data/stockedge_latest.json and data/stockedge_history.json
+        run: python stockedge_nse.py
+      - name: Save the result
+        if: always()
+        run: |
+          git config user.name "stockedge-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/stockedge_latest.json data/stockedge_history.json 2>/dev/null || git add data/stockedge_latest.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "StockEdge NSE data $(date -u +%F' '%H:%M)"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          fi
