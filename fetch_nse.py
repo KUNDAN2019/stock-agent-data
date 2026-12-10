@@ -8,6 +8,18 @@ data/latest.json. The Google Sheet reads that file (Google's servers cannot reac
 
 Logic mirrors the Apps Script functions parseFO_, optionMetrics_, classifyBuildup_,
 parseDelivery_, parseParticipant_ and breadthOf_ (tests check they give identical results).
+
+v2 (Dec 2026) also adds, each optional and never able to break the main file:
+  holidays  - NSE's official trading-holiday list (equity segment)
+  flows     - FII/FPI and DII net buying in the cash market (provisional, Rs crore)
+  deals     - today's bulk and block deals
+v3 (Dec 2026):
+  options Greeks per underlying (Black-Scholes with each strike's own implied volatility):
+    dflow  - delta-weighted fresh put writing vs call writing (-1..1, >0 = put writers stronger = supportive)
+    gWall  - strike above the price with the largest call gamma x open interest (where call writers defend)
+    gRoom  - % from the price up to that gamma wall
+    gex    - dealer gamma balance (-1..1, >0 = dealers long gamma = moves get damped; used for NIFTY)
+  --premarket mode: GIFT Nifty before the Indian open -> data/premarket.json
 """
 import csv
 import datetime as dt
@@ -15,7 +27,6 @@ import io
 import json
 import math
 import os
-import re
 import sys
 import time
 import zipfile
@@ -26,11 +37,6 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 HEAD = {"User-Agent": UA, "Accept": "*/*", "Accept-Language": "en-US,en;q=0.9", "Referer": "https://www.nseindia.com/"}
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "latest.json")
-HIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "history.json")
-HIST_DAYS = 260          # trading days kept in history.json
-BACKFILL_DAYS = 125      # weekdays looked back to fill gaps in the history (about 6 months)
-BACKFILL_PER_RUN = 30    # most past days downloaded in one run
-START = time.time()
 
 
 def num(x):
@@ -62,6 +68,9 @@ def days_to(xp, day):
     return round((dt.date.fromisoformat(xp) - dt.date.fromisoformat(day)).days)
 
 
+RATE = 0.065   # risk-free rate used for the Greeks (approx. Indian T-bill yield)
+
+
 def _ncdf(x):
     return 0.5 * (1 + math.erf(x / math.sqrt(2)))
 
@@ -70,33 +79,69 @@ def _npdf(x):
     return math.exp(-x * x / 2) / math.sqrt(2 * math.pi)
 
 
-def greeks_summary(chain, spot, iv_pct, days, rate=0.065):
-    """Black-Scholes delta and gamma for every strike (one volatility for the chain: the ATM IV).
-    gexN   = net gamma of open interest, calls minus puts, scaled to -1..+1
-             (negative: put gamma dominates near the price; such days tend to run further)
-    dwBias = fresh OI weighted by delta: (put writing - call writing) / total, -1..+1
-             (positive: more fresh put writing in delta terms = support building)"""
-    if not iv_pct or not spot or spot <= 0:
-        return None, None
-    sig = min(1.5, max(0.05, iv_pct / 100))
-    T = max(1, days) / 365
-    sq = sig * math.sqrt(T)
-    g_num = g_den = dc = dp = 0.0
+def bs_price(S, K, T, vol, call):
+    if vol <= 0 or T <= 0 or S <= 0 or K <= 0:
+        return max(0.0, (S - K) if call else (K - S))
+    d1 = (math.log(S / K) + (RATE + vol * vol / 2) * T) / (vol * math.sqrt(T))
+    d2 = d1 - vol * math.sqrt(T)
+    if call:
+        return S * _ncdf(d1) - K * math.exp(-RATE * T) * _ncdf(d2)
+    return K * math.exp(-RATE * T) * _ncdf(-d2) - S * _ncdf(-d1)
+
+
+def implied_vol(price, S, K, T, call):
+    """Bisection on Black-Scholes; None when the price is below intrinsic value or unusable."""
+    if not price or price <= 0 or T <= 0:
+        return None
+    intrinsic = max(0.0, (S - K * math.exp(-RATE * T)) if call else (K * math.exp(-RATE * T) - S))
+    if price < intrinsic + 1e-6:
+        return None
+    lo, hi = 0.01, 3.0
+    if bs_price(S, K, T, hi, call) < price:
+        return None
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if bs_price(S, K, T, mid, call) > price:
+            hi = mid
+        else:
+            lo = mid
+    return (lo + hi) / 2
+
+
+def greeks(S, K, T, vol):
+    """Call delta, put delta, gamma (same for calls and puts)."""
+    if vol is None or vol <= 0 or T <= 0:
+        return None
+    d1 = (math.log(S / K) + (RATE + vol * vol / 2) * T) / (vol * math.sqrt(T))
+    g = _npdf(d1) / (S * vol * math.sqrt(T))
+    return _ncdf(d1), _ncdf(d1) - 1, g
+
+
+def chain_greeks(chain, spot, days, atm_iv):
+    """Delta-weighted fresh writing, call-gamma wall and dealer gamma for one expiry."""
+    T = max(days, 0.5) / 365
+    P = C = 0.0
+    gex_num = gex_den = 0.0
+    wall, wall_v = None, 0.0
     for r in chain:
         K = r["k"]
-        if K <= 0:
-            continue
-        d1 = (math.log(spot / K) + (rate + sig * sig / 2) * T) / sq
-        gam = _npdf(d1) / (spot * sq)
-        g_num += gam * (r["ceOi"] - r["peOi"])
-        g_den += gam * (r["ceOi"] + r["peOi"])
-        dcall = _ncdf(d1)
-        dc += r["ceD"] * dcall
-        dp += r["peD"] * (1 - dcall)
-    gex = g_num / g_den if g_den > 0 else None
-    tot = abs(dc) + abs(dp)
-    dw = (dp - dc) / tot if tot > 0 else None
-    return gex, dw
+        vc = implied_vol(r["ce"], spot, K, T, True) or atm_iv
+        vp = implied_vol(r["pe"], spot, K, T, False) or atm_iv
+        gc, gp = greeks(spot, K, T, vc), greeks(spot, K, T, vp)
+        if gc:
+            C += max(r["ceD"], 0) * gc[0]
+            gex_num += r["ceOi"] * gc[2]; gex_den += r["ceOi"] * gc[2]
+            if K > spot and r["ceOi"] * gc[2] > wall_v:
+                wall, wall_v = K, r["ceOi"] * gc[2]
+        if gp:
+            P += max(r["peD"], 0) * abs(gp[1])
+            gex_num -= r["peOi"] * gp[2]; gex_den += r["peOi"] * gp[2]
+    return {
+        "dflow": r4((P - C) / (P + C)) if (P + C) > 0 else None,
+        "gWall": wall,
+        "gRoom": r4((wall / spot - 1) * 100) if wall else None,
+        "gex": r4(gex_num / gex_den) if gex_den > 0 else None,
+    }
 
 
 def option_metrics(sym, o, day):
@@ -148,7 +193,6 @@ def option_metrics(sym, o, day):
     straddle = atm["ce"] + atm["pe"] if atm["ce"] > 0 and atm["pe"] > 0 else None
     exp_move = straddle / spot * 100 if straddle else None
     iv = straddle / (0.8 * spot * math.sqrt(days / 365)) * 100 if straddle else None
-    gex_n, dw_bias = greeks_summary(chain, spot, iv, days)
     room = (cw["k"] / spot - 1) * 100 if cw else None
     support = (spot / pw["k"] - 1) * 100 if pw else None
     v = 0
@@ -159,12 +203,17 @@ def option_metrics(sym, o, day):
     if room is not None:
         if room >= 3: v += 1
         elif room < 1: v -= 1
+    try:
+        gk = chain_greeks(chain, spot, days, iv / 100 if iv else None)
+    except Exception:
+        gk = {"dflow": None, "gWall": None, "gRoom": None, "gex": None}
     return {
+        **gk,
         "sym": sym, "type": o["type"], "spot": spot, "xp": xp, "days": days, "pcr": r4(pcr),
         "pcrChg": r4(pcr - pcr_prev) if pcr_prev is not None else None, "maxPain": max_pain,
         "putWall": pw["k"] if pw else None, "callWall": cw["k"] if cw else None, "roomPct": r4(room), "supportPct": r4(support),
         "freshPut": fp["k"] if fp else None, "freshCall": fc["k"] if fc else None, "putChg": pe_d, "callChg": ce_d,
-        "straddle": r4(straddle), "expMove": r4(exp_move), "iv": r4(iv), "gexN": r4(gex_n), "dwBias": r4(dw_bias),
+        "straddle": r4(straddle), "expMove": r4(exp_move), "iv": r4(iv),
         "view": "Bullish" if v >= 2 else ("Bearish" if v <= -2 else "Neutral"),
     }
 
@@ -293,15 +342,109 @@ def fii_url(d):
     return f"https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_{d.strftime('%d%m%Y')}.csv"
 
 
+_WARM = {"done": False}
+
+
+def api(sess, path):
+    """JSON from nseindia.com/api (needs the cookies the home page sets). None on any problem."""
+    try:
+        if not _WARM["done"]:
+            sess.get("https://www.nseindia.com/", headers={**HEAD, "Accept": "text/html"}, timeout=30)
+            _WARM["done"] = True
+        r = sess.get("https://www.nseindia.com" + path, headers={**HEAD, "Accept": "application/json"}, timeout=30)
+        if r.status_code != 200:
+            print(f"  {path} -> HTTP {r.status_code}")
+            return None
+        return r.json()
+    except Exception as e:
+        print(f"  {path} -> {e}")
+        return None
+
+
+def num2(x):
+    """Numbers as NSE writes them: '1,234.56', '-', ''."""
+    try:
+        v = float(str(x).replace(",", "").strip())
+        return v if math.isfinite(v) else None
+    except Exception:
+        return None
+
+
+def ddmmmyyyy(s):
+    for fmt in ("%d-%b-%Y", "%d-%B-%Y", "%d %b %Y", "%Y-%m-%d"):
+        try:
+            return dt.datetime.strptime(str(s).strip(), fmt).date().isoformat()
+        except Exception:
+            pass
+    return None
+
+
+def parse_holidays(j):
+    """holiday-master: {"CM": [{"tradingDate": "26-Jan-2027", ...}], "FO": [...]} -> sorted ISO dates (equity segment)."""
+    if not isinstance(j, dict):
+        return None
+    rows = j.get("CM") or j.get("FO") or []
+    out = sorted({d for d in (ddmmmyyyy(r.get("tradingDate")) for r in rows if isinstance(r, dict)) if d})
+    return out or None
+
+
+def parse_flows(j):
+    """fiidiiTradeReact: [{"category": "DII **", "date": "09-Dec-2026", "buyValue": .., "sellValue": .., "netValue": ..}, ...]"""
+    if not isinstance(j, list):
+        return None
+    out = {"date": None, "fii": None, "dii": None}
+    for r in j:
+        if not isinstance(r, dict):
+            continue
+        cat = str(r.get("category", "")).upper()
+        net = num2(r.get("netValue"))
+        if net is None:
+            b, s_ = num2(r.get("buyValue")), num2(r.get("sellValue"))
+            net = None if b is None or s_ is None else b - s_
+        d = ddmmmyyyy(r.get("date"))
+        if d:
+            out["date"] = max(out["date"] or d, d)
+        if "FII" in cat or "FPI" in cat:
+            out["fii"] = net
+        elif "DII" in cat:
+            out["dii"] = net
+    return out if out["fii"] is not None and out["date"] else None
+
+
+def parse_deals(text, kind):
+    """bulk.csv / block.csv from nsearchives: Date, Symbol, Security Name, Client Name, Buy / Sell, Quantity Traded, Trade Price / Wght. Avg. Price, Remarks"""
+    rows = list(csv.reader(io.StringIO(text)))
+    if not rows:
+        return []
+    hdr = [h.strip().lower() for h in rows[0]]
+
+    def col(*keys):
+        for i, h in enumerate(hdr):
+            if all(k in h for k in keys):
+                return i
+        return -1
+    iD, iS, iC, iB, iQ, iP = col("date"), col("symbol"), col("client"), col("buy"), col("quantity"), col("price")
+    if iS < 0 or iQ < 0:
+        return []
+    out = []
+    for r in rows[1:]:
+        if len(r) <= max(iS, iQ):
+            continue
+        sym = r[iS].strip()
+        if not sym:
+            continue
+        out.append({"date": ddmmmyyyy(r[iD]) if iD >= 0 else None, "sym": sym, "kind": kind, "client": r[iC].strip()[:80] if iC >= 0 else "",
+                    "side": r[iB].strip().title() if iB >= 0 else "", "qty": num2(r[iQ]), "price": num2(r[iP]) if iP >= 0 else None})
+    return out
+
+
 def event_calendar(sess):
     try:
-        sess.get("https://www.nseindia.com/", headers={**HEAD, "Accept": "text/html"}, timeout=30)
-        r = sess.get("https://www.nseindia.com/api/event-calendar", headers={**HEAD, "Accept": "application/json"}, timeout=30)
-        if r.status_code != 200:
-            print(f"  event calendar -> HTTP {r.status_code}")
+        data = api(sess, "/api/event-calendar")
+        if data is None:
             return None
         out = []
-        for e in r.json():
+        for e in data:
             try:
                 d = dt.datetime.strptime(e.get("date", ""), "%d-%b-%Y").date().isoformat()
             except Exception:
@@ -313,173 +456,33 @@ def event_calendar(sess):
         return None
 
 
-def next_weekday(d):
-    d = d + dt.timedelta(days=1)
-    while d.weekday() >= 5:
-        d += dt.timedelta(days=1)
-    return d
-
-
-def ban_list(sess, dates):
-    """F&O ban list: securities that cannot take fresh F&O positions on that trade date."""
-    for d in dates:
-        r = None
-        for u in (f"https://nsearchives.nseindia.com/archives/fo/sec_ban/fo_secban_{d.strftime('%d%m%Y')}.csv",
-                  f"https://nsearchives.nseindia.com/content/fo/fo_secban_{d.strftime('%d%m%Y')}.csv"):
-            r = get(sess, u, tries=1)
-            if r:
+def premarket():
+    """GIFT Nifty before the Indian open (NSE marketStatus). Writes data/premarket.json; keeps nothing on failure."""
+    sess = requests.Session()
+    out = {"generated_at": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "gift": None, "errors": []}
+    j = api(sess, "/api/marketStatus")
+    g = None
+    if isinstance(j, dict):
+        for k, v in j.items():
+            if "gift" in str(k).lower() and isinstance(v, dict):
+                g = v
                 break
-        if not r:
-            continue
-        syms = []
-        for ln in r.content.decode("utf-8", "replace").splitlines()[1:]:
-            p = [x.strip().upper() for x in ln.split(",")]
-            if len(p) >= 2 and re.match(r"^[A-Z0-9&\-]+$", p[1]):
-                syms.append(p[1])
-        return {"date": d.isoformat(), "symbols": syms}
-    return None
-
-
-def fii_dii_cash(sess):
-    """FII/FPI and DII net buying in the cash market (Rs crore) for the latest day."""
-    try:
-        sess.get("https://www.nseindia.com/", headers={**HEAD, "Accept": "text/html"}, timeout=30)
-        r = sess.get("https://www.nseindia.com/api/fiidiiTradeReact", headers={**HEAD, "Accept": "application/json"}, timeout=30)
-        if r.status_code != 200:
-            print(f"  FII/DII -> HTTP {r.status_code}")
+    if g:
+        def pick(*names):
+            for n in names:
+                for k, v in g.items():
+                    if str(k).lower() == n.lower():
+                        return v
             return None
-        out = []
-        for x in r.json():
-            try:
-                net = float(str(x.get("netValue", "")).replace(",", ""))
-            except Exception:
-                net = None
-            out.append({"cat": str(x.get("category", "")).replace("*", "").strip(), "date": x.get("date", ""), "net": net})
-        return out or None
-    except Exception as e:
-        print(f"  FII/DII -> {e}")
-        return None
-
-
-# ---------------------------------------------------------------- daily history (lets the Sheet backtest OI / options / Greeks rules)
-# history.json = {"days": {"YYYY-MM-DD": {"SYM": [oiChg, pxChg, pcr, ceChg, peChg, callWall, putWall, deliv, gexN, dwBias, close]}},
-#                 "skip": ["YYYY-MM-DD", ...]}   (skip = weekdays NSE has no file for: holidays)
-H_FIELDS = ["oiChg", "pxChg", "pcr", "ceChg", "peChg", "callWall", "putWall", "deliv", "gexN", "dwBias", "close"]
-
-
-def day_record(fo, dl):
-    rec = {}
-    opts = {m["sym"]: m for m in (fo or {}).get("options", []) if m.get("type") == "STOCK"}
-    for row in (fo or {}).get("rows", []):
-        if row.get("type") != "STOCK":
-            continue
-        s = row["sym"]
-        o = opts.get(s, {})
-        d = (dl or {}).get(s, {})
-        rec[s] = [row.get("oiChg"), row.get("pxChg"), o.get("pcr"), o.get("callChg"), o.get("putChg"), o.get("callWall"), o.get("putWall"),
-                  d.get("deliv"), o.get("gexN"), o.get("dwBias"), d.get("c")]
-    return rec
-
-
-def load_history():
-    try:
-        with open(HIST) as f:
-            h = json.load(f)
-        h.setdefault("days", {}); h.setdefault("skip", [])
-        return h
-    except Exception:
-        return {"fields": H_FIELDS, "days": {}, "skip": []}
-
-
-def fetch_day(sess, d):
-    """F&O + delivery files for one past day -> (fo, delivery); ("holiday", None) when NSE has no file for that day;
-    (None, None) when the download failed (tried again on a later run)."""
-    try:
-        r = sess.get(fo_url(d), headers=HEAD, timeout=40)
-    except Exception as e:
-        print(f"  history {d}: {e}")
-        return None, None
-    if r.status_code == 404:
-        return "holiday", None
-    if r.status_code != 200 or not r.content:
-        print(f"  history {d}: HTTP {r.status_code}")
-        return None, None
-    try:
-        with zipfile.ZipFile(io.BytesIO(r.content)) as z:
-            fo = parse_fo(z.read(z.namelist()[0]).decode("utf-8", "replace"), d.isoformat())
-    except Exception as e:
-        print(f"  history {d}: F&O parse failed ({e})")
-        return None, None
-    dl = None
-    r = get(sess, deliv_url(d), tries=1)
-    if r and b"DELIV_PER" in r.content[:400]:
-        dl = parse_delivery(r.content.decode("utf-8", "replace"))
-    return fo, dl
-
-
-def update_history(sess, out, today):
-    h = load_history()
-    before = json.dumps(h, sort_keys=True)
-    h["fields"] = H_FIELDS
-    if out.get("date") and out.get("fo"):
-        h["days"][out["date"]] = day_record(out["fo"], out.get("delivery"))
-    latest = dt.date.fromisoformat(out["date"]) if out.get("date") else today
-    want = []
-    d = latest
-    while len(want) < BACKFILL_DAYS:
-        d -= dt.timedelta(days=1)
-        if d.weekday() < 5:
-            want.append(d)
-    todo = [x for x in want if x.isoformat() not in h["days"] and x.isoformat() not in h["skip"]][:BACKFILL_PER_RUN]
-    for x in todo:
-        if time.time() - START > 360:
-            print("  history: time limit reached, the next run continues")
-            break
-        fo, dl = fetch_day(sess, x)
-        if fo == "holiday":
-            h["skip"].append(x.isoformat())
-            print(f"  history: no NSE file for {x} (holiday)")
-        elif fo:
-            h["days"][x.isoformat()] = day_record(fo, dl)
-            print(f"  history: added {x} ({len(h['days'][x.isoformat()])} stocks)")
-    keep = sorted(h["days"].keys())[-HIST_DAYS:]
-    h["days"] = {k: h["days"][k] for k in keep}
-    h["skip"] = sorted(set(h["skip"]))[-120:]
-    if json.dumps(h, sort_keys=True) == before:
-        print(f"History unchanged: {len(h['days'])} days")
-        return False
-    os.makedirs(os.path.dirname(HIST), exist_ok=True)
-    with open(HIST, "w") as f:
-        json.dump(h, f, separators=(",", ":"))
-    print(f"Wrote {HIST}: {len(h['days'])} days ({min(h['days']) if h['days'] else '-'} to {max(h['days']) if h['days'] else '-'})")
-    return True
-
-
-# which part of the file each error message is about
-ERROR_KEY = {"F&O": "fo", "delivery": "delivery", "participant": "fii", "F&O ban": "ban", "FII/DII": "fiidii", "NSE event": "events"}
-
-
-def merge_with_previous(out):
-    """The job runs several times a day. For the same trading day, keep any part an earlier run got and this one
-    could not (NSE sometimes answers only part of the requests), and report whether anything really changed,
-    so an unchanged file is not committed again."""
-    try:
-        with open(OUT) as f:
-            old = json.load(f)
-    except Exception:
-        return out, True
-    if old.get("date") and old.get("date") == out.get("date"):
-        for k in ("fo", "delivery", "breadth", "fii", "fiidii", "events", "ban"):
-            if not out.get(k) and old.get(k):
-                out[k] = old[k]
-        keep = []
-        for e in out["errors"]:
-            key = next((v for p, v in sorted(ERROR_KEY.items(), key=lambda x: -len(x[0])) if e.startswith(p)), None)
-            if key is None or not out.get(key):
-                keep.append(e)
-        out["errors"] = keep
-    same = {k: v for k, v in out.items() if k != "generated_at"} == {k: v for k, v in old.items() if k != "generated_at"}
-    return out, not same
+        last, chg, pct = num2(pick("LASTPRICE", "lastPrice")), num2(pick("DAYCHANGE", "change")), num2(pick("PERCHANGE", "pChange"))
+        out["gift"] = {"last": last, "chg": chg, "pct": pct, "time": str(pick("TIMESTMP", "timestamp") or ""), "expiry": str(pick("EXPIRYDATE", "expiryDate") or "")}
+    else:
+        out["errors"].append("GIFT Nifty not found in NSE marketStatus")
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(os.path.join(os.path.dirname(OUT), "premarket.json"), "w") as f:
+        json.dump(out, f, separators=(",", ":"))
+    print("premarket:", out)
+    return 0
 
 
 def main():
@@ -504,7 +507,7 @@ def main():
     if not fo:
         errors.append("F&O bhavcopy not reachable from GitHub")
     out = {"generated_at": dt.datetime.now(IST).isoformat(timespec="seconds"), "date": day.isoformat() if day else None,
-           "fo": fo, "delivery": None, "breadth": None, "fii": None, "events": None, "ban": None, "fiidii": None, "errors": errors}
+           "fo": fo, "delivery": None, "breadth": None, "fii": None, "events": None, "errors": errors}
     if day:
         r = get(sess, deliv_url(day))
         if r and b"DELIV_PER" in r.content[:400]:
@@ -517,37 +520,48 @@ def main():
         out["fii"] = parse_participant(r.content.decode("utf-8", "replace"), day.isoformat()) if r else None
         if not out["fii"]:
             errors.append("participant OI not available")
-    out["ban"] = ban_list(sess, [next_weekday(today), today])
-    if out["ban"] is None:
-        errors.append("F&O ban list not available")
-    out["fiidii"] = fii_dii_cash(sess)
-    if out["fiidii"] is None:
-        errors.append("FII/DII cash data not available")
     out["events"] = event_calendar(sess)
     if out["events"] is None:
         errors.append("NSE event calendar not reachable")
+    # v2 extras – each is optional
+    try:
+        out["holidays"] = parse_holidays(api(sess, "/api/holiday-master?type=trading"))
+    except Exception as e:
+        out["holidays"] = None
+        print("  holidays ->", e)
+    if not out["holidays"]:
+        errors.append("NSE holiday list not reachable")
+    try:
+        out["flows"] = parse_flows(api(sess, "/api/fiidiiTradeReact"))
+    except Exception as e:
+        out["flows"] = None
+        print("  flows ->", e)
+    if not out["flows"]:
+        errors.append("FII/DII cash flows not reachable")
+    deals = []
+    for kind, url in (("Bulk", "https://nsearchives.nseindia.com/content/equities/bulk.csv"), ("Block", "https://nsearchives.nseindia.com/content/equities/block.csv")):
+        try:
+            r = get(sess, url, tries=1)
+            if r:
+                deals += parse_deals(r.content.decode("utf-8", "replace"), kind)
+        except Exception as e:
+            print(f"  {kind} deals ->", e)
+    ddate = max([d["date"] for d in deals if d.get("date")] or [None]) if deals else None
+    out["deals"] = {"date": ddate or (day.isoformat() if day else None), "rows": deals[:400]} if deals else None
     # keep the previous file if this run got nothing at all (so a bad run never wipes good data)
     if not fo and os.path.exists(OUT):
         print("No new data – keeping previous latest.json")
         print("Errors:", errors)
         return 1
-    out, changed = merge_with_previous(out)
-    try:
-        update_history(sess, out, today)
-    except Exception as e:
-        print(f"History update failed: {e}")
-    if not changed:
-        print(f"No change – latest.json already has everything for {out['date']} (ban list {(out['ban'] or {}).get('date')})")
-        return 0
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump(out, f, separators=(",", ":"))
     print(f"Wrote {OUT}: date {out['date']}, {len(fo['rows']) if fo else 0} futures, {len(fo['options']) if fo else 0} option chains, "
           f"{len(out['delivery'] or {})} delivery rows, FII {'ok' if out['fii'] else 'n/a'}, events {len(out['events'] or [])}, "
-          f"ban {len(out['ban']['symbols']) if out['ban'] else 'n/a'}, FII/DII cash {'ok' if out['fiidii'] else 'n/a'}")
+          f"holidays {len(out['holidays'] or [])}, flows {'ok' if out['flows'] else 'n/a'}, deals {len((out['deals'] or {}).get('rows', []))}")
     print("Errors:", errors)
     return 0 if fo else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(premarket() if "--premarket" in sys.argv else main())
