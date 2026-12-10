@@ -26,6 +26,11 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 HEAD = {"User-Agent": UA, "Accept": "*/*", "Accept-Language": "en-US,en;q=0.9", "Referer": "https://www.nseindia.com/"}
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "latest.json")
+HIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "history.json")
+HIST_DAYS = 260          # trading days kept in history.json
+BACKFILL_DAYS = 125      # weekdays looked back to fill gaps in the history (about 6 months)
+BACKFILL_PER_RUN = 30    # most past days downloaded in one run
+START = time.time()
 
 
 def num(x):
@@ -55,6 +60,43 @@ def classify_buildup(px, oi):
 
 def days_to(xp, day):
     return round((dt.date.fromisoformat(xp) - dt.date.fromisoformat(day)).days)
+
+
+def _ncdf(x):
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+def _npdf(x):
+    return math.exp(-x * x / 2) / math.sqrt(2 * math.pi)
+
+
+def greeks_summary(chain, spot, iv_pct, days, rate=0.065):
+    """Black-Scholes delta and gamma for every strike (one volatility for the chain: the ATM IV).
+    gexN   = net gamma of open interest, calls minus puts, scaled to -1..+1
+             (negative: put gamma dominates near the price; such days tend to run further)
+    dwBias = fresh OI weighted by delta: (put writing - call writing) / total, -1..+1
+             (positive: more fresh put writing in delta terms = support building)"""
+    if not iv_pct or not spot or spot <= 0:
+        return None, None
+    sig = min(1.5, max(0.05, iv_pct / 100))
+    T = max(1, days) / 365
+    sq = sig * math.sqrt(T)
+    g_num = g_den = dc = dp = 0.0
+    for r in chain:
+        K = r["k"]
+        if K <= 0:
+            continue
+        d1 = (math.log(spot / K) + (rate + sig * sig / 2) * T) / sq
+        gam = _npdf(d1) / (spot * sq)
+        g_num += gam * (r["ceOi"] - r["peOi"])
+        g_den += gam * (r["ceOi"] + r["peOi"])
+        dcall = _ncdf(d1)
+        dc += r["ceD"] * dcall
+        dp += r["peD"] * (1 - dcall)
+    gex = g_num / g_den if g_den > 0 else None
+    tot = abs(dc) + abs(dp)
+    dw = (dp - dc) / tot if tot > 0 else None
+    return gex, dw
 
 
 def option_metrics(sym, o, day):
@@ -106,6 +148,7 @@ def option_metrics(sym, o, day):
     straddle = atm["ce"] + atm["pe"] if atm["ce"] > 0 and atm["pe"] > 0 else None
     exp_move = straddle / spot * 100 if straddle else None
     iv = straddle / (0.8 * spot * math.sqrt(days / 365)) * 100 if straddle else None
+    gex_n, dw_bias = greeks_summary(chain, spot, iv, days)
     room = (cw["k"] / spot - 1) * 100 if cw else None
     support = (spot / pw["k"] - 1) * 100 if pw else None
     v = 0
@@ -121,7 +164,7 @@ def option_metrics(sym, o, day):
         "pcrChg": r4(pcr - pcr_prev) if pcr_prev is not None else None, "maxPain": max_pain,
         "putWall": pw["k"] if pw else None, "callWall": cw["k"] if cw else None, "roomPct": r4(room), "supportPct": r4(support),
         "freshPut": fp["k"] if fp else None, "freshCall": fc["k"] if fc else None, "putChg": pe_d, "callChg": ce_d,
-        "straddle": r4(straddle), "expMove": r4(exp_move), "iv": r4(iv),
+        "straddle": r4(straddle), "expMove": r4(exp_move), "iv": r4(iv), "gexN": r4(gex_n), "dwBias": r4(dw_bias),
         "view": "Bullish" if v >= 2 else ("Bearish" if v <= -2 else "Neutral"),
     }
 
@@ -318,6 +361,100 @@ def fii_dii_cash(sess):
         return None
 
 
+# ---------------------------------------------------------------- daily history (lets the Sheet backtest OI / options / Greeks rules)
+# history.json = {"days": {"YYYY-MM-DD": {"SYM": [oiChg, pxChg, pcr, ceChg, peChg, callWall, putWall, deliv, gexN, dwBias, close]}},
+#                 "skip": ["YYYY-MM-DD", ...]}   (skip = weekdays NSE has no file for: holidays)
+H_FIELDS = ["oiChg", "pxChg", "pcr", "ceChg", "peChg", "callWall", "putWall", "deliv", "gexN", "dwBias", "close"]
+
+
+def day_record(fo, dl):
+    rec = {}
+    opts = {m["sym"]: m for m in (fo or {}).get("options", []) if m.get("type") == "STOCK"}
+    for row in (fo or {}).get("rows", []):
+        if row.get("type") != "STOCK":
+            continue
+        s = row["sym"]
+        o = opts.get(s, {})
+        d = (dl or {}).get(s, {})
+        rec[s] = [row.get("oiChg"), row.get("pxChg"), o.get("pcr"), o.get("callChg"), o.get("putChg"), o.get("callWall"), o.get("putWall"),
+                  d.get("deliv"), o.get("gexN"), o.get("dwBias"), d.get("c")]
+    return rec
+
+
+def load_history():
+    try:
+        with open(HIST) as f:
+            h = json.load(f)
+        h.setdefault("days", {}); h.setdefault("skip", [])
+        return h
+    except Exception:
+        return {"fields": H_FIELDS, "days": {}, "skip": []}
+
+
+def fetch_day(sess, d):
+    """F&O + delivery files for one past day -> (fo, delivery); ("holiday", None) when NSE has no file for that day;
+    (None, None) when the download failed (tried again on a later run)."""
+    try:
+        r = sess.get(fo_url(d), headers=HEAD, timeout=40)
+    except Exception as e:
+        print(f"  history {d}: {e}")
+        return None, None
+    if r.status_code == 404:
+        return "holiday", None
+    if r.status_code != 200 or not r.content:
+        print(f"  history {d}: HTTP {r.status_code}")
+        return None, None
+    try:
+        with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+            fo = parse_fo(z.read(z.namelist()[0]).decode("utf-8", "replace"), d.isoformat())
+    except Exception as e:
+        print(f"  history {d}: F&O parse failed ({e})")
+        return None, None
+    dl = None
+    r = get(sess, deliv_url(d), tries=1)
+    if r and b"DELIV_PER" in r.content[:400]:
+        dl = parse_delivery(r.content.decode("utf-8", "replace"))
+    return fo, dl
+
+
+def update_history(sess, out, today):
+    h = load_history()
+    before = json.dumps(h, sort_keys=True)
+    h["fields"] = H_FIELDS
+    if out.get("date") and out.get("fo"):
+        h["days"][out["date"]] = day_record(out["fo"], out.get("delivery"))
+    latest = dt.date.fromisoformat(out["date"]) if out.get("date") else today
+    want = []
+    d = latest
+    while len(want) < BACKFILL_DAYS:
+        d -= dt.timedelta(days=1)
+        if d.weekday() < 5:
+            want.append(d)
+    todo = [x for x in want if x.isoformat() not in h["days"] and x.isoformat() not in h["skip"]][:BACKFILL_PER_RUN]
+    for x in todo:
+        if time.time() - START > 360:
+            print("  history: time limit reached, the next run continues")
+            break
+        fo, dl = fetch_day(sess, x)
+        if fo == "holiday":
+            h["skip"].append(x.isoformat())
+            print(f"  history: no NSE file for {x} (holiday)")
+        elif fo:
+            h["days"][x.isoformat()] = day_record(fo, dl)
+            print(f"  history: added {x} ({len(h['days'][x.isoformat()])} stocks)")
+    keep = sorted(h["days"].keys())[-HIST_DAYS:]
+    h["days"] = {k: h["days"][k] for k in keep}
+    h["skip"] = sorted(set(h["skip"]))[-120:]
+    if json.dumps(h, sort_keys=True) == before:
+        print(f"History unchanged: {len(h['days'])} days")
+        return False
+    os.makedirs(os.path.dirname(HIST), exist_ok=True)
+    with open(HIST, "w") as f:
+        json.dump(h, f, separators=(",", ":"))
+    print(f"Wrote {HIST}: {len(h['days'])} days ({min(h['days']) if h['days'] else '-'} to {max(h['days']) if h['days'] else '-'})")
+    return True
+
+
 # which part of the file each error message is about
 ERROR_KEY = {"F&O": "fo", "delivery": "delivery", "participant": "fii", "F&O ban": "ban", "FII/DII": "fiidii", "NSE event": "events"}
 
@@ -395,6 +532,10 @@ def main():
         print("Errors:", errors)
         return 1
     out, changed = merge_with_previous(out)
+    try:
+        update_history(sess, out, today)
+    except Exception as e:
+        print(f"History update failed: {e}")
     if not changed:
         print(f"No change – latest.json already has everything for {out['date']} (ban list {(out['ban'] or {}).get('date')})")
         return 0
