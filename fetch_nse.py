@@ -318,6 +318,33 @@ def fii_dii_cash(sess):
         return None
 
 
+# which part of the file each error message is about
+ERROR_KEY = {"F&O": "fo", "delivery": "delivery", "participant": "fii", "F&O ban": "ban", "FII/DII": "fiidii", "NSE event": "events"}
+
+
+def merge_with_previous(out):
+    """The job runs several times a day. For the same trading day, keep any part an earlier run got and this one
+    could not (NSE sometimes answers only part of the requests), and report whether anything really changed,
+    so an unchanged file is not committed again."""
+    try:
+        with open(OUT) as f:
+            old = json.load(f)
+    except Exception:
+        return out, True
+    if old.get("date") and old.get("date") == out.get("date"):
+        for k in ("fo", "delivery", "breadth", "fii", "fiidii", "events", "ban"):
+            if not out.get(k) and old.get(k):
+                out[k] = old[k]
+        keep = []
+        for e in out["errors"]:
+            key = next((v for p, v in sorted(ERROR_KEY.items(), key=lambda x: -len(x[0])) if e.startswith(p)), None)
+            if key is None or not out.get(key):
+                keep.append(e)
+        out["errors"] = keep
+    same = {k: v for k, v in out.items() if k != "generated_at"} == {k: v for k, v in old.items() if k != "generated_at"}
+    return out, not same
+
+
 def main():
     sess = requests.Session()
     today = dt.datetime.now(IST).date()
@@ -367,6 +394,10 @@ def main():
         print("No new data – keeping previous latest.json")
         print("Errors:", errors)
         return 1
+    out, changed = merge_with_previous(out)
+    if not changed:
+        print(f"No change – latest.json already has everything for {out['date']} (ban list {(out['ban'] or {}).get('date')})")
+        return 0
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump(out, f, separators=(",", ":"))
