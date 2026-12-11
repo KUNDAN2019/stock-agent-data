@@ -6,7 +6,12 @@ on:
     - cron: "15 15 * * 1-5"   # 20:45 IST retry
     - cron: "5 1 * * 1-5"     # 06:35 IST: GIFT Nifty before the Indian open
     - cron: "25 1 * * 1-5"    # 06:55 IST: GIFT Nifty again (GitHub schedules can run late)
-  workflow_dispatch: {}       # "Run workflow" button for a manual test (end-of-day mode)
+  workflow_dispatch:          # "Run workflow" button – and the Google Sheet starts it too (GitHub's timers did not fire here)
+    inputs:
+      mode:
+        description: "eod = NSE end-of-day files, premarket = GIFT Nifty"
+        required: false
+        default: "eod"
 
 permissions:
   contents: write
@@ -26,10 +31,10 @@ jobs:
           python-version: "3.11"
       - run: pip install requests
       - name: Pre-market (GIFT Nifty) -> data/premarket.json
-        if: github.event.schedule == '5 1 * * 1-5' || github.event.schedule == '25 1 * * 1-5'
+        if: github.event.schedule == '5 1 * * 1-5' || github.event.schedule == '25 1 * * 1-5' || github.event.inputs.mode == 'premarket'
         run: python fetch_nse.py --premarket
       - name: End-of-day NSE files -> data/latest.json
-        if: github.event.schedule != '5 1 * * 1-5' && github.event.schedule != '25 1 * * 1-5'
+        if: github.event.schedule != '5 1 * * 1-5' && github.event.schedule != '25 1 * * 1-5' && github.event.inputs.mode != 'premarket'
         run: python fetch_nse.py
       - name: Save the result
         if: always()
