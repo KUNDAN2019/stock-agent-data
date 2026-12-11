@@ -1,9 +1,11 @@
 name: ML picks for Screener - Stock Screener Agent
 
 on:
+  workflow_run:               # starts by itself when the evening NSE run has finished (so the last day is NSE-checked)
+    workflows: ["NSE data for Stock Agent"]
+    types: [completed]
   schedule:
-    - cron: "45 14 * * 1-5"   # 20:15 IST, Mon-Fri – after the NSE files (nse.yml at 19:15) so the last day is NSE-checked
-    - cron: "15 16 * * 1-5"   # 21:45 IST retry (GitHub schedules can run late or fail)
+    - cron: "45 14 * * 1-5"   # 20:15 IST backup (GitHub's timers have not fired in this repo so far)
   workflow_dispatch: {}       # "Run workflow" button for a manual run
 
 permissions:
@@ -18,15 +20,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
+      - name: Only after the evening NSE run (not the morning GIFT Nifty run)
+        id: guard
+        run: |
+          H=$(date -u +%H)
+          if [ "${{ github.event_name }}" = "workflow_run" ] && [ "$H" -lt 11 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; else echo "skip=0" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.guard.outputs.skip == '0'
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip == '0'
         with:
           python-version: "3.11"
-      - run: pip install "pandas>=2.1" "numpy>=1.26" "lightgbm>=4.3" "scikit-learn>=1.4" "yfinance>=0.2.50" requests
+      - if: steps.guard.outputs.skip == '0'
+        run: pip install "pandas>=2.1" "numpy>=1.26" "lightgbm>=4.3" "scikit-learn>=1.4" "yfinance>=0.2.50" requests
       - name: Train, test and pick -> data/ml_picks.json
+        if: steps.guard.outputs.skip == '0'
         run: python ml_agent.py
       - name: Save the result
-        if: always()
+        if: always() && steps.guard.outputs.skip == '0'
         run: |
           git config user.name "stock-agent-bot"
           git config user.email "actions@users.noreply.github.com"
