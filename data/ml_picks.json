@@ -1,15 +1,15 @@
 {
  "version": "ml-1.0",
- "generated_at": "2026-12-14T19:19:05+05:30",
+ "generated_at": "2026-12-14T21:02:22+05:30",
  "status": "NOT PROVEN",
  "why": [
-  "picks lost money on the unseen days (-0.48% per trade)",
-  "not 0.2%+ better than a random pick (-0.48% vs -0.40%)",
-  "could be luck (t = -3.49, needs 1.5+)",
-  "not better week by week (z = 0.08, needs 1+)",
-  "its ranking barely beats chance (same-day rank correlation 0.0013, needs 0.02+)",
+  "picks lost money on the unseen days (-0.49% per trade)",
+  "not 0.2%+ better than a random pick (-0.49% vs -0.40%)",
+  "could be luck (t = -3.59, needs 1.5+)",
+  "not better week by week (z = -0.94, needs 1+)",
+  "its ranking barely beats chance (same-day rank correlation -0.0051, needs 0.02+)",
   "profitable in only 0 of 3 years",
-  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.48% vs -0.36%) \u2013 no real stock-picking skill"
+  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.49% vs -0.42%) \u2013 no real stock-picking skill"
  ],
  "rules": {
   "entry": "next open",
@@ -25,15 +25,15 @@
    "sym": "NESTLEIND",
    "name": "Nestle India Ltd.",
    "industry": "Fast Moving Consumer Goods",
-   "exp_net": -0.39,
-   "chance_5pct": 13.0,
+   "exp_net": -0.42,
+   "chance_5pct": 13.2,
    "close": 1287.3,
    "growth": false,
    "event": "",
    "reasons": [
     "years of rising revenue",
     "years of rising profit",
-    "net-profit growth (last year)"
+    "profitable last year"
    ],
    "revenue": [
     146649000000.0,
@@ -60,8 +60,8 @@
    "sym": "BBOX",
    "name": "Black Box Ltd.",
    "industry": "Information Technology",
-   "exp_net": -0.44,
-   "chance_5pct": 25.9,
+   "exp_net": -0.43,
+   "chance_5pct": 25.8,
    "close": 1065.45,
    "growth": false,
    "event": "",
@@ -92,40 +92,11 @@
    "ret5": 1.8
   },
   {
-   "sym": "RUBICON",
-   "name": "Rubicon Research Ltd.",
-   "industry": "Healthcare",
-   "exp_net": -0.45,
-   "chance_5pct": 25.2,
-   "close": 1999.2,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "years of rising profit",
-    "today's gap",
-    "industry 1-month return"
-   ],
-   "revenue": [
-    12671040000.0,
-    17311660000.0
-   ],
-   "profit": [
-    null,
-    2467350000.0
-   ],
-   "years": [
-    "2025",
-    "2026"
-   ],
-   "rsi": 69.1,
-   "ret5": 1.48
-  },
-  {
    "sym": "ENDURANCE",
    "name": "Endurance Technologies Ltd.",
    "industry": "Automobile and Auto Components",
    "exp_net": -0.45,
-   "chance_5pct": 23.8,
+   "chance_5pct": 23.9,
    "close": 2970.4,
    "growth": true,
    "event": "",
@@ -160,14 +131,14 @@
    "name": "Vardhman Textiles Ltd.",
    "industry": "Textiles",
    "exp_net": -0.46,
-   "chance_5pct": 16.9,
+   "chance_5pct": 16.8,
    "close": 529.85,
    "growth": false,
    "event": "",
    "reasons": [
     "today's gap",
     "revenue growth (last year)",
-    "range rank"
+    "industry 1-month return"
    ],
    "revenue": [
     99254900000.0,
@@ -195,7 +166,7 @@
    "name": "Patanjali Foods Ltd.",
    "industry": "Fast Moving Consumer Goods",
    "exp_net": -0.46,
-   "chance_5pct": 23.9,
+   "chance_5pct": 23.8,
    "close": 353.95,
    "growth": false,
    "event": "2026-12-16 Buyback",
@@ -226,11 +197,40 @@
    "ret5": -11.41
   },
   {
+   "sym": "RUBICON",
+   "name": "Rubicon Research Ltd.",
+   "industry": "Healthcare",
+   "exp_net": -0.47,
+   "chance_5pct": 25.2,
+   "close": 1999.2,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "today's gap",
+    "years of rising profit",
+    "industry 1-month return"
+   ],
+   "revenue": [
+    12671040000.0,
+    17311660000.0
+   ],
+   "profit": [
+    null,
+    2467350000.0
+   ],
+   "years": [
+    "2025",
+    "2026"
+   ],
+   "rsi": 69.1,
+   "ret5": 1.48
+  },
+  {
    "sym": "CUPID",
    "name": "Cupid Ltd.",
    "industry": "Fast Moving Consumer Goods",
    "exp_net": -0.48,
-   "chance_5pct": 25.3,
+   "chance_5pct": 26.0,
    "close": 437.75,
    "growth": true,
    "event": "",
@@ -265,7 +265,7 @@
    "name": "Mankind Pharma Ltd.",
    "industry": "Healthcare",
    "exp_net": -0.49,
-   "chance_5pct": 12.5,
+   "chance_5pct": 12.6,
    "close": 2805.0,
    "growth": false,
    "event": "",
@@ -296,62 +296,74 @@
    "ret5": 2.0
   },
   {
-   "sym": "GROWW",
-   "name": "Billionbrains Garage Ventures Ltd.",
-   "industry": "Financial Services",
+   "sym": "KEI",
+   "name": "KEI Industries Ltd.",
+   "industry": "Capital Goods",
    "exp_net": -0.49,
-   "chance_5pct": 22.2,
-   "close": 233.9,
-   "growth": false,
+   "chance_5pct": 21.8,
+   "close": 3769.0,
+   "growth": true,
    "event": "",
    "reasons": [
-    "years of rising profit",
-    "net-profit growth (last year)",
-    "revenue growth (last year)"
+    "days since last dividend",
+    "revenue growth (last year)",
+    "day of the week"
    ],
    "revenue": [
-    35817370000.0,
-    42703780000.0
+    68532490000.0,
+    80379490000.0,
+    96080250000.0,
+    115736020000.0
    ],
    "profit": [
-    null,
-    20830000000.0
+    4773460000.0,
+    5807440000.0,
+    6964140000.0,
+    9184330000.0
    ],
    "years": [
+    "2023",
+    "2024",
     "2025",
     "2026"
    ],
-   "rsi": 61.7,
-   "ret5": -1.03
+   "rsi": 44.2,
+   "ret5": 1.41
   },
   {
-   "sym": "LGEINDIA",
-   "name": "LG Electronics India Ltd.",
-   "industry": "Consumer Durables",
+   "sym": "FSL",
+   "name": "Firstsource Solutions Ltd.",
+   "industry": "Services",
    "exp_net": -0.49,
-   "chance_5pct": 14.7,
-   "close": 1755.3,
-   "growth": false,
+   "chance_5pct": 21.0,
+   "close": 294.15,
+   "growth": true,
    "event": "",
    "reasons": [
-    "years of rising profit",
-    "net-profit growth (last year)",
-    "revenue growth (last year)"
+    "days since last dividend",
+    "revenue growth (last year)",
+    "day of the week"
    ],
    "revenue": [
-    241566540000.0,
-    244594190000.0
+    59859270000.0,
+    63325280000.0,
+    79721000000.0,
+    96161200000.0
    ],
    "profit": [
-    null,
-    16850930000.0
+    5137200000.0,
+    5147290000.0,
+    5944550000.0,
+    6744250000.0
    ],
    "years": [
+    "2023",
+    "2024",
     "2025",
     "2026"
    ],
-   "rsi": 52.4,
-   "ret5": 1.28
+   "rsi": 55.2,
+   "ret5": -1.01
   }
  ],
  "data": {
@@ -373,11 +385,11 @@
   "q": 0.95,
   "test": {
    "n": 591,
-   "hit": 20.8,
-   "avg": -0.48,
-   "pf": 0.73,
-   "t": -3.49,
-   "days": 201
+   "hit": 21.2,
+   "avg": -0.49,
+   "pf": 0.72,
+   "t": -3.59,
+   "days": 207
   },
   "pool": {
    "n": 137228,
@@ -388,44 +400,44 @@
    "days": 307
   },
   "random3_avg": -0.4,
-  "ic": 0.0013,
-  "zweek": 0.08,
+  "ic": -0.0051,
+  "zweek": -0.94,
   "growth": {
-   "n": 504,
-   "hit": 18.8,
-   "avg": -0.39,
-   "pf": 0.76,
-   "t": -2.74,
-   "days": 176
+   "n": 498,
+   "hit": 20.1,
+   "avg": -0.27,
+   "pf": 0.83,
+   "t": -1.89,
+   "days": 175
   },
   "years": [
    {
-    "n": 526,
-    "hit": 20.2,
-    "avg": -0.45,
-    "pf": 0.74,
-    "t": -3.04,
-    "days": 176,
+    "n": 517,
+    "hit": 20.9,
+    "avg": -0.26,
+    "pf": 0.84,
+    "t": -1.8,
+    "days": 173,
     "year": 2024,
     "pool_avg": -0.26
    },
    {
-    "n": 458,
-    "hit": 22.9,
-    "avg": -0.46,
-    "pf": 0.74,
-    "t": -2.92,
-    "days": 157,
+    "n": 478,
+    "hit": 25.5,
+    "avg": -0.1,
+    "pf": 0.94,
+    "t": -0.65,
+    "days": 162,
     "year": 2025,
     "pool_avg": -0.3
    },
    {
-    "n": 387,
-    "hit": 25.3,
-    "avg": -0.09,
-    "pf": 0.94,
-    "t": -0.51,
-    "days": 141,
+    "n": 435,
+    "hit": 22.5,
+    "avg": -0.21,
+    "pf": 0.87,
+    "t": -1.31,
+    "days": 158,
     "year": 2026,
     "pool_avg": -0.4
    }
@@ -433,12 +445,12 @@
  },
  "control": {
   "test": {
-   "n": 590,
-   "hit": 19.7,
-   "avg": -0.36,
-   "pf": 0.77,
-   "t": -2.74,
-   "days": 207
+   "n": 574,
+   "hit": 18.8,
+   "avg": -0.42,
+   "pf": 0.74,
+   "t": -3.15,
+   "days": 204
   },
   "random3_avg": -0.38,
   "ic": -0.001
@@ -458,5 +470,5 @@
   "profitable last year",
   "days since last dividend"
  ],
- "seconds": 75
+ "seconds": 84
 }
