@@ -1,15 +1,15 @@
 {
  "version": "ml-1.0",
- "generated_at": "2026-12-15T17:30:32+05:30",
+ "generated_at": "2026-12-15T19:19:16+05:30",
  "status": "NOT PROVEN",
  "why": [
-  "picks lost money on the unseen days (-0.82% per trade)",
-  "not 0.2%+ better than a random pick (-0.82% vs -0.40%)",
-  "could be luck (t = -6.64, needs 1.5+)",
-  "not better week by week (z = -3.71, needs 1+)",
-  "its ranking barely beats chance (same-day rank correlation 0.0095, needs 0.02+)",
+  "picks lost money on the unseen days (-0.72% per trade)",
+  "not 0.2%+ better than a random pick (-0.72% vs -0.40%)",
+  "could be luck (t = -5.7, needs 1.5+)",
+  "not better week by week (z = -1.41, needs 1+)",
+  "its ranking barely beats chance (same-day rank correlation 0.0106, needs 0.02+)",
   "profitable in only 0 of 3 years",
-  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.82% vs -0.23%) \u2013 no real stock-picking skill"
+  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.72% vs -0.23%) \u2013 no real stock-picking skill"
  ],
  "rules": {
   "entry": "next open",
@@ -26,7 +26,7 @@
    "name": "Mankind Pharma Ltd.",
    "industry": "Healthcare",
    "exp_net": -0.39,
-   "chance_5pct": 12.8,
+   "chance_5pct": 12.9,
    "close": 2822.1,
    "growth": false,
    "event": "",
@@ -61,7 +61,7 @@
    "name": "Welspun Living Ltd.",
    "industry": "Textiles",
    "exp_net": -0.39,
-   "chance_5pct": 24.2,
+   "chance_5pct": 24.5,
    "close": 291.1,
    "growth": false,
    "event": "",
@@ -96,7 +96,7 @@
    "name": "Aster DM Quality Care Ltd.",
    "industry": "Healthcare",
    "exp_net": -0.39,
-   "chance_5pct": 22.1,
+   "chance_5pct": 22.3,
    "close": 856.1,
    "growth": false,
    "event": "",
@@ -131,7 +131,7 @@
    "name": "InterGlobe Aviation Ltd.",
    "industry": "Services",
    "exp_net": -0.4,
-   "chance_5pct": 14.0,
+   "chance_5pct": 13.9,
    "close": 5793.0,
    "growth": false,
    "event": "",
@@ -162,46 +162,11 @@
    "ret5": 2.08
   },
   {
-   "sym": "MOTILALOFS",
-   "name": "Motilal Oswal Financial Services Ltd.",
-   "industry": "Financial Services",
-   "exp_net": -0.4,
-   "chance_5pct": 21.7,
-   "close": 1304.8,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "days since last dividend",
-    "years of rising revenue",
-    "profitable last year"
-   ],
-   "revenue": [
-    38189400000.0,
-    51743700000.0,
-    64316000000.0,
-    82087200000.0
-   ],
-   "profit": [
-    9316900000.0,
-    24410600000.0,
-    25016400000.0,
-    18693100000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 72.2,
-   "ret5": 6.52
-  },
-  {
    "sym": "POONAWALLA",
    "name": "Poonawalla Fincorp Ltd.",
    "industry": "Financial Services",
    "exp_net": -0.4,
-   "chance_5pct": 21.1,
+   "chance_5pct": 21.3,
    "close": 525.35,
    "growth": false,
    "event": "",
@@ -232,11 +197,46 @@
    "ret5": 4.04
   },
   {
+   "sym": "MOTILALOFS",
+   "name": "Motilal Oswal Financial Services Ltd.",
+   "industry": "Financial Services",
+   "exp_net": -0.4,
+   "chance_5pct": 22.0,
+   "close": 1304.8,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "days since last dividend",
+    "years of rising revenue",
+    "profitable last year"
+   ],
+   "revenue": [
+    38189400000.0,
+    51743700000.0,
+    64316000000.0,
+    82087200000.0
+   ],
+   "profit": [
+    9316900000.0,
+    24410600000.0,
+    25016400000.0,
+    18693100000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 72.2,
+   "ret5": 6.52
+  },
+  {
    "sym": "BALKRISIND",
    "name": "Balkrishna Industries Ltd.",
    "industry": "Automobile and Auto Components",
    "exp_net": -0.4,
-   "chance_5pct": 16.9,
+   "chance_5pct": 17.0,
    "close": 2402.3,
    "growth": false,
    "event": "",
@@ -265,6 +265,76 @@
    ],
    "rsi": 60.1,
    "ret5": 2.64
+  },
+  {
+   "sym": "EIDPARRY",
+   "name": "E.I.D. Parry (India) Ltd.",
+   "industry": "Fast Moving Consumer Goods",
+   "exp_net": -0.41,
+   "chance_5pct": 14.5,
+   "close": 642.85,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "days since last dividend",
+    "range rank",
+    "years of rising revenue"
+   ],
+   "revenue": [
+    206814800000.0,
+    211946000000.0,
+    234192100000.0,
+    272399700000.0
+   ],
+   "profit": [
+    9474800000.0,
+    8996700000.0,
+    8783500000.0,
+    5695400000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 40.8,
+   "ret5": -3.36
+  },
+  {
+   "sym": "SBICARD",
+   "name": "SBI Cards and Payment Services Ltd.",
+   "industry": "Financial Services",
+   "exp_net": -0.41,
+   "chance_5pct": 15.9,
+   "close": 561.0,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "days since last dividend",
+    "range rank",
+    "years of rising revenue"
+   ],
+   "revenue": [
+    106776300000.0,
+    127512000000.0,
+    142678500000.0,
+    156269300000.0
+   ],
+   "profit": [
+    22584700000.0,
+    24078800000.0,
+    19164100000.0,
+    21667100000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 46.1,
+   "ret5": -2.09
   },
   {
    "sym": "CGPOWER",
@@ -300,76 +370,6 @@
    ],
    "rsi": 42.8,
    "ret5": -2.46
-  },
-  {
-   "sym": "SBICARD",
-   "name": "SBI Cards and Payment Services Ltd.",
-   "industry": "Financial Services",
-   "exp_net": -0.41,
-   "chance_5pct": 16.0,
-   "close": 561.0,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "days since last dividend",
-    "range rank",
-    "years of rising revenue"
-   ],
-   "revenue": [
-    106776300000.0,
-    127512000000.0,
-    142678500000.0,
-    156269300000.0
-   ],
-   "profit": [
-    22584700000.0,
-    24078800000.0,
-    19164100000.0,
-    21667100000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 46.1,
-   "ret5": -2.09
-  },
-  {
-   "sym": "EIDPARRY",
-   "name": "E.I.D. Parry (India) Ltd.",
-   "industry": "Fast Moving Consumer Goods",
-   "exp_net": -0.41,
-   "chance_5pct": 14.6,
-   "close": 642.85,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "days since last dividend",
-    "range rank",
-    "years of rising revenue"
-   ],
-   "revenue": [
-    206814800000.0,
-    211946000000.0,
-    234192100000.0,
-    272399700000.0
-   ],
-   "profit": [
-    9474800000.0,
-    8996700000.0,
-    8783500000.0,
-    5695400000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 40.8,
-   "ret5": -3.36
   }
  ],
  "data": {
@@ -380,22 +380,22 @@
    "fixed": 0,
    "added": 0,
    "dropped": [],
-   "date": "2026-12-14"
+   "date": "2026-12-15"
   },
   "fundamentals": 486
  },
  "test": {
   "cut": "2025-09-11",
   "rounds": 30,
-  "thr": -0.111,
+  "thr": -0.1111,
   "q": 0.95,
   "test": {
-   "n": 637,
-   "hit": 17.1,
-   "avg": -0.82,
-   "pf": 0.56,
-   "t": -6.64,
-   "days": 222
+   "n": 629,
+   "hit": 18.6,
+   "avg": -0.72,
+   "pf": 0.61,
+   "t": -5.7,
+   "days": 224
   },
   "pool": {
    "n": 137259,
@@ -406,44 +406,44 @@
    "days": 307
   },
   "random3_avg": -0.4,
-  "ic": 0.0095,
-  "zweek": -3.71,
+  "ic": 0.0106,
+  "zweek": -1.41,
   "growth": {
-   "n": 558,
-   "hit": 16.7,
-   "avg": -0.68,
-   "pf": 0.61,
-   "t": -5.21,
-   "days": 194
+   "n": 545,
+   "hit": 18.0,
+   "avg": -0.56,
+   "pf": 0.67,
+   "t": -4.12,
+   "days": 191
   },
   "years": [
    {
-    "n": 542,
-    "hit": 21.6,
-    "avg": -0.34,
-    "pf": 0.79,
-    "t": -2.43,
-    "days": 181,
+    "n": 555,
+    "hit": 18.6,
+    "avg": -0.58,
+    "pf": 0.67,
+    "t": -4.11,
+    "days": 185,
     "year": 2024,
     "pool_avg": -0.26
    },
    {
-    "n": 545,
-    "hit": 23.5,
-    "avg": -0.11,
-    "pf": 0.93,
-    "t": -0.8,
-    "days": 185,
+    "n": 536,
+    "hit": 23.9,
+    "avg": -0.28,
+    "pf": 0.83,
+    "t": -1.93,
+    "days": 181,
     "year": 2025,
     "pool_avg": -0.3
    },
    {
-    "n": 451,
-    "hit": 23.3,
-    "avg": -0.28,
-    "pf": 0.83,
-    "t": -1.75,
-    "days": 164,
+    "n": 444,
+    "hit": 23.0,
+    "avg": -0.32,
+    "pf": 0.81,
+    "t": -1.98,
+    "days": 157,
     "year": 2026,
     "pool_avg": -0.4
    }
@@ -451,19 +451,19 @@
  },
  "control": {
   "test": {
-   "n": 541,
-   "hit": 19.2,
+   "n": 557,
+   "hit": 19.0,
    "avg": -0.23,
-   "pf": 0.85,
-   "t": -1.63,
-   "days": 187
+   "pf": 0.86,
+   "t": -1.64,
+   "days": 195
   },
   "random3_avg": -0.4,
-  "ic": -0.0003
+  "ic": -0.0009
  },
  "date": "2026-12-15",
  "skipped": [],
- "threshold": -0.111,
+ "threshold": -0.1111,
  "top_features": [
   "share of stocks above their 50-day EMA",
   "Nifty 1-week return",
@@ -476,5 +476,5 @@
   "years of rising profit",
   "days since last dividend"
  ],
- "seconds": 83
+ "seconds": 82
 }
