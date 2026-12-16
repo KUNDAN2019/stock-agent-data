@@ -1,15 +1,15 @@
 {
  "version": "ml-1.0",
- "generated_at": "2026-12-16T17:46:31+05:30",
+ "generated_at": "2026-12-16T18:03:30+05:30",
  "status": "NOT PROVEN",
  "why": [
-  "picks lost money on the unseen days (-0.60% per trade)",
-  "not 0.2%+ better than a random pick (-0.60% vs -0.40%)",
-  "could be luck (t = -3.6, needs 1.5+)",
-  "not better week by week (z = -0.3, needs 1+)",
-  "its ranking barely beats chance (same-day rank correlation 0.0017, needs 0.02+)",
-  "profitable in only 0 of 3 years",
-  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.60% vs -0.29%) \u2013 no real stock-picking skill"
+  "picks lost money on the unseen days (-0.47% per trade)",
+  "not 0.2%+ better than a random pick (-0.47% vs -0.40%)",
+  "could be luck (t = -2.87, needs 1.5+)",
+  "not better week by week (z = 0.05, needs 1+)",
+  "its ranking barely beats chance (same-day rank correlation 0.0059, needs 0.02+)",
+  "profitable in only 1 of 3 years",
+  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.47% vs -0.15%) \u2013 no real stock-picking skill"
  ],
  "rules": {
   "entry": "next open",
@@ -22,45 +22,10 @@
  "picks": [],
  "watch": [
   {
-   "sym": "IIFL",
-   "name": "IIFL Finance Ltd.",
-   "industry": "Financial Services",
-   "exp_net": 0.39,
-   "chance_5pct": 24.4,
-   "close": 532.15,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "Nifty vs its 50-day EMA",
-    "days since last dividend",
-    "share of stocks above their 50-day EMA"
-   ],
-   "revenue": [
-    52051400000.0,
-    62699000000.0,
-    57631800000.0,
-    76274900000.0
-   ],
-   "profit": [
-    15003000000.0,
-    17635400000.0,
-    3787700000.0,
-    16608000000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 37.0,
-   "ret5": -0.76
-  },
-  {
    "sym": "JWL",
    "name": "Jupiter Wagons Ltd.",
    "industry": "Capital Goods",
-   "exp_net": 0.39,
+   "exp_net": 0.35,
    "chance_5pct": 25.5,
    "close": 199.53,
    "growth": false,
@@ -92,12 +57,12 @@
    "ret5": -3.67
   },
   {
-   "sym": "ENRIN",
-   "name": "Siemens Energy India Ltd.",
-   "industry": "Capital Goods",
-   "exp_net": 0.37,
-   "chance_5pct": 20.8,
-   "close": 3405.0,
+   "sym": "IIFL",
+   "name": "IIFL Finance Ltd.",
+   "industry": "Financial Services",
+   "exp_net": 0.35,
+   "chance_5pct": 24.4,
+   "close": 532.15,
    "growth": false,
    "event": "",
    "reasons": [
@@ -106,25 +71,31 @@
     "share of stocks above their 50-day EMA"
    ],
    "revenue": [
-    47596000000.0,
-    77825000000.0
+    52051400000.0,
+    62699000000.0,
+    57631800000.0,
+    76274900000.0
    ],
    "profit": [
-    6000000000.0,
-    11001000000.0
+    15003000000.0,
+    17635400000.0,
+    3787700000.0,
+    16608000000.0
    ],
    "years": [
+    "2023",
     "2024",
-    "2025"
+    "2025",
+    "2026"
    ],
-   "rsi": 63.4,
-   "ret5": 0.89
+   "rsi": 37.0,
+   "ret5": -0.76
   },
   {
    "sym": "BPCL",
    "name": "Bharat Petroleum Corporation Ltd.",
    "industry": "Oil Gas & Consumable Fuels",
-   "exp_net": 0.37,
+   "exp_net": 0.32,
    "chance_5pct": 14.4,
    "close": 297.05,
    "growth": false,
@@ -156,18 +127,47 @@
    "ret5": -0.03
   },
   {
+   "sym": "ENRIN",
+   "name": "Siemens Energy India Ltd.",
+   "industry": "Capital Goods",
+   "exp_net": 0.32,
+   "chance_5pct": 20.6,
+   "close": 3405.0,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "Nifty vs its 50-day EMA",
+    "days since last dividend",
+    "share of stocks above their 50-day EMA"
+   ],
+   "revenue": [
+    47596000000.0,
+    77825000000.0
+   ],
+   "profit": [
+    6000000000.0,
+    11001000000.0
+   ],
+   "years": [
+    "2024",
+    "2025"
+   ],
+   "rsi": 63.4,
+   "ret5": 0.89
+  },
+  {
    "sym": "COHANCE",
    "name": "Cohance Lifesciences Ltd.",
    "industry": "Healthcare",
-   "exp_net": 0.34,
-   "chance_5pct": 28.7,
+   "exp_net": 0.29,
+   "chance_5pct": 29.3,
    "close": 540.8,
    "growth": false,
    "event": "",
    "reasons": [
     "Nifty vs its 50-day EMA",
-    "share of stocks above their 50-day EMA",
-    "days since last dividend"
+    "days since last dividend",
+    "share of stocks above their 50-day EMA"
    ],
    "revenue": [
     13311101000.0,
@@ -194,8 +194,8 @@
    "sym": "TEJASNET",
    "name": "Tejas Networks Ltd.",
    "industry": "Telecommunication",
-   "exp_net": 0.34,
-   "chance_5pct": 22.5,
+   "exp_net": 0.29,
+   "chance_5pct": 22.9,
    "close": 394.4,
    "growth": false,
    "event": "",
@@ -229,8 +229,8 @@
    "sym": "INDIACEM",
    "name": "India Cements Ltd.",
    "industry": "Construction Materials",
-   "exp_net": 0.34,
-   "chance_5pct": 25.1,
+   "exp_net": 0.29,
+   "chance_5pct": 25.4,
    "close": 266.25,
    "growth": false,
    "event": "",
@@ -264,8 +264,8 @@
    "sym": "J&KBANK",
    "name": "Jammu & Kashmir Bank Ltd.",
    "industry": "Financial Services",
-   "exp_net": 0.33,
-   "chance_5pct": 24.2,
+   "exp_net": 0.28,
+   "chance_5pct": 24.8,
    "close": 147.23,
    "growth": false,
    "event": "",
@@ -299,8 +299,8 @@
    "sym": "FACT",
    "name": "Fertilisers and Chemicals Travancore Ltd.",
    "industry": "Chemicals",
-   "exp_net": 0.33,
-   "chance_5pct": 21.0,
+   "exp_net": 0.28,
+   "chance_5pct": 21.1,
    "close": 788.35,
    "growth": false,
    "event": "",
@@ -334,8 +334,8 @@
    "sym": "SAMMAANCAP",
    "name": "Sammaan Capital Ltd.",
    "industry": "Financial Services",
-   "exp_net": 0.32,
-   "chance_5pct": 22.4,
+   "exp_net": 0.27,
+   "chance_5pct": 22.6,
    "close": 128.56,
    "growth": false,
    "event": "",
@@ -384,12 +384,12 @@
   "thr": 0.0982,
   "q": 0.9,
   "test": {
-   "n": 380,
-   "hit": 19.7,
-   "avg": -0.6,
-   "pf": 0.67,
-   "t": -3.6,
-   "days": 139
+   "n": 399,
+   "hit": 21.1,
+   "avg": -0.47,
+   "pf": 0.73,
+   "t": -2.87,
+   "days": 141
   },
   "pool": {
    "n": 137288,
@@ -400,44 +400,44 @@
    "days": 307
   },
   "random3_avg": -0.4,
-  "ic": 0.0017,
-  "zweek": -0.3,
+  "ic": 0.0059,
+  "zweek": 0.05,
   "growth": {
-   "n": 304,
-   "hit": 19.4,
-   "avg": -0.38,
-   "pf": 0.77,
-   "t": -2.09,
-   "days": 106
+   "n": 301,
+   "hit": 15.9,
+   "avg": -0.61,
+   "pf": 0.64,
+   "t": -3.45,
+   "days": 107
   },
   "years": [
    {
-    "n": 341,
-    "hit": 19.4,
-    "avg": -0.72,
-    "pf": 0.61,
-    "t": -3.91,
-    "days": 117,
+    "n": 342,
+    "hit": 21.3,
+    "avg": -0.51,
+    "pf": 0.71,
+    "t": -2.79,
+    "days": 116,
     "year": 2024,
     "pool_avg": -0.26
    },
    {
-    "n": 260,
-    "hit": 26.5,
-    "avg": -0.32,
-    "pf": 0.82,
-    "t": -1.47,
-    "days": 90,
+    "n": 263,
+    "hit": 30.8,
+    "avg": 0.04,
+    "pf": 1.02,
+    "t": 0.18,
+    "days": 91,
     "year": 2025,
     "pool_avg": -0.3
    },
    {
-    "n": 246,
-    "hit": 24.4,
-    "avg": -0.27,
-    "pf": 0.84,
-    "t": -1.2,
-    "days": 84,
+    "n": 240,
+    "hit": 23.8,
+    "avg": -0.29,
+    "pf": 0.83,
+    "t": -1.31,
+    "days": 82,
     "year": 2026,
     "pool_avg": -0.4
    }
@@ -445,32 +445,32 @@
  },
  "control": {
   "test": {
-   "n": 317,
-   "hit": 19.9,
-   "avg": -0.29,
-   "pf": 0.82,
-   "t": -1.56,
-   "days": 117
+   "n": 321,
+   "hit": 19.0,
+   "avg": -0.15,
+   "pf": 0.9,
+   "t": -0.8,
+   "days": 118
   },
   "random3_avg": -0.42,
-  "ic": 0.0006
+  "ic": 0.0007
  },
  "date": "2026-12-16",
  "skipped": [
-  {
-   "sym": "IIFL",
-   "why": "revenue and profit not rising every year"
-  },
   {
    "sym": "JWL",
    "why": "revenue and profit not rising every year"
   },
   {
-   "sym": "ENRIN",
+   "sym": "IIFL",
    "why": "revenue and profit not rising every year"
   },
   {
    "sym": "BPCL",
+   "why": "revenue and profit not rising every year"
+  },
+  {
+   "sym": "ENRIN",
    "why": "revenue and profit not rising every year"
   },
   {
@@ -485,15 +485,15 @@
  "threshold": 0.0982,
  "top_features": [
   "share of stocks above their 50-day EMA",
-  "Nifty 1-month return",
   "Nifty 1-week return",
+  "Nifty 1-month return",
   "Nifty RSI",
   "Nifty vs its 50-day EMA",
-  "years of rising revenue",
   "day of the week",
+  "years of rising revenue",
   "profitable last year",
   "years of rising profit",
   "days since last dividend"
  ],
- "seconds": 71
+ "seconds": 64
 }
