@@ -1,15 +1,14 @@
 {
  "version": "ml-1.0",
- "generated_at": "2026-12-17T04:08:58+05:30",
+ "generated_at": "2026-12-17T19:19:21+05:30",
  "status": "NOT PROVEN",
  "why": [
-  "picks lost money on the unseen days (-0.61% per trade)",
-  "not 0.2%+ better than a random pick (-0.61% vs -0.40%)",
-  "could be luck (t = -3.25, needs 1.5+)",
-  "not better week by week (z = -1.49, needs 1+)",
-  "its ranking barely beats chance (same-day rank correlation 0.0053, needs 0.02+)",
+  "picks lost money on the unseen days (-0.22% per trade)",
+  "not 0.2%+ better than a random pick (-0.22% vs -0.39%)",
+  "could be luck (t = -1.55, needs 1.5+)",
+  "its ranking barely beats chance (same-day rank correlation 0.0076, needs 0.02+)",
   "profitable in only 0 of 3 years",
-  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.61% vs -0.45%) \u2013 no real stock-picking skill"
+  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.22% vs -0.22%) \u2013 no real stock-picking skill"
  ],
  "rules": {
   "entry": "next open",
@@ -22,65 +21,30 @@
  "picks": [],
  "watch": [
   {
-   "sym": "NESTLEIND",
-   "name": "Nestle India Ltd.",
-   "industry": "Fast Moving Consumer Goods",
-   "exp_net": -0.83,
-   "chance_5pct": 13.1,
-   "close": 1315.0,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "years of rising revenue",
-    "years of rising profit",
-    "net-profit growth (last year)"
-   ],
-   "revenue": [
-    146649000000.0,
-    167895300000.0,
-    200775000000.0,
-    null
-   ],
-   "profit": [
-    21184100000.0,
-    23905200000.0,
-    32075900000.0,
-    null
-   ],
-   "years": [
-    "2021",
-    "2022",
-    "2025",
-    "2026"
-   ],
-   "rsi": 55.7,
-   "ret5": 1.39
-  },
-  {
-   "sym": "TATACAP",
-   "name": "Tata Capital Ltd.",
+   "sym": "IIFL",
+   "name": "IIFL Finance Ltd.",
    "industry": "Financial Services",
-   "exp_net": -0.99,
-   "chance_5pct": 13.4,
-   "close": 336.5,
+   "exp_net": 0.36,
+   "chance_5pct": 24.0,
+   "close": 527.95,
    "growth": false,
    "event": "",
    "reasons": [
-    "years of rising profit",
-    "net-profit growth (last year)",
-    "years of rising revenue"
+    "Nifty vs its 50-day EMA",
+    "share of stocks above their 50-day EMA",
+    "Nifty RSI"
    ],
    "revenue": [
-    122185800000.0,
-    170490500000.0,
-    269326300000.0,
-    297453600000.0
+    52051400000.0,
+    62699000000.0,
+    57631800000.0,
+    76274900000.0
    ],
    "profit": [
-    null,
-    null,
-    null,
-    48461000000.0
+    15003000000.0,
+    17635400000.0,
+    3787700000.0,
+    16608000000.0
    ],
    "years": [
     "2023",
@@ -88,209 +52,34 @@
     "2025",
     "2026"
    ],
-   "rsi": 46.5,
-   "ret5": -1.16
+   "rsi": 35.8,
+   "ret5": -1.07
   },
   {
-   "sym": "KEI",
-   "name": "KEI Industries Ltd.",
+   "sym": "JWL",
+   "name": "Jupiter Wagons Ltd.",
    "industry": "Capital Goods",
-   "exp_net": -1.02,
-   "chance_5pct": 19.9,
-   "close": 3720.0,
-   "growth": true,
-   "event": "",
-   "reasons": [
-    "days since last dividend",
-    "years of rising revenue",
-    "profitable last year"
-   ],
-   "revenue": [
-    68532490000.0,
-    80379490000.0,
-    96080250000.0,
-    115736020000.0
-   ],
-   "profit": [
-    4773460000.0,
-    5807440000.0,
-    6964140000.0,
-    9184330000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 41.5,
-   "ret5": -2.8
-  },
-  {
-   "sym": "IDBI",
-   "name": "IDBI Bank Ltd.",
-   "industry": "Financial Services",
-   "exp_net": -1.02,
-   "chance_5pct": 12.8,
-   "close": 74.31,
-   "growth": true,
-   "event": "",
-   "reasons": [
-    "days since last dividend",
-    "years of rising revenue",
-    "profitable last year"
-   ],
-   "revenue": [
-    149981096000.0,
-    172190776000.0,
-    179937321000.0,
-    188450898000.0
-   ],
-   "profit": [
-    37060593000.0,
-    57881117000.0,
-    76306827000.0,
-    92099668000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 32.4,
-   "ret5": -1.95
-  },
-  {
-   "sym": "TVSMOTOR",
-   "name": "TVS Motor Company Ltd.",
-   "industry": "Automobile and Auto Components",
-   "exp_net": -1.02,
-   "chance_5pct": 19.8,
-   "close": 4340.0,
-   "growth": true,
-   "event": "",
-   "reasons": [
-    "days since last dividend",
-    "years of rising revenue",
-    "industry 1-month return"
-   ],
-   "revenue": [
-    274336800000.0,
-    326684600000.0,
-    368874400000.0,
-    476516300000.0
-   ],
-   "profit": [
-    13286700000.0,
-    16863700000.0,
-    22355600000.0,
-    30183300000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 46.9,
-   "ret5": -1.46
-  },
-  {
-   "sym": "FSL",
-   "name": "Firstsource Solutions Ltd.",
-   "industry": "Services",
-   "exp_net": -1.02,
-   "chance_5pct": 20.8,
-   "close": 299.55,
-   "growth": true,
-   "event": "",
-   "reasons": [
-    "days since last dividend",
-    "years of rising revenue",
-    "profitable last year"
-   ],
-   "revenue": [
-    59859270000.0,
-    63325280000.0,
-    79721000000.0,
-    96161200000.0
-   ],
-   "profit": [
-    5137200000.0,
-    5147290000.0,
-    5944550000.0,
-    6744250000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 58.5,
-   "ret5": 0.5
-  },
-  {
-   "sym": "CUPID",
-   "name": "Cupid Ltd.",
-   "industry": "Fast Moving Consumer Goods",
-   "exp_net": -1.02,
-   "chance_5pct": 25.2,
-   "close": 445.9,
-   "growth": true,
-   "event": "",
-   "reasons": [
-    "days since last dividend",
-    "years of rising revenue",
-    "daily range (ATR %)"
-   ],
-   "revenue": [
-    1555079000.0,
-    1675516000.0,
-    1806204000.0,
-    3509897000.0
-   ],
-   "profit": [
-    315828000.0,
-    398548000.0,
-    408871000.0,
-    1082333000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 64.3,
-   "ret5": -5.03
-  },
-  {
-   "sym": "MOTILALOFS",
-   "name": "Motilal Oswal Financial Services Ltd.",
-   "industry": "Financial Services",
-   "exp_net": -1.04,
-   "chance_5pct": 20.5,
-   "close": 1257.1,
+   "exp_net": 0.36,
+   "chance_5pct": 26.3,
+   "close": 200.21,
    "growth": false,
    "event": "",
    "reasons": [
-    "days since last dividend",
-    "years of rising revenue",
-    "profitable last year"
+    "Nifty vs its 50-day EMA",
+    "share of stocks above their 50-day EMA",
+    "Nifty RSI"
    ],
    "revenue": [
-    38189400000.0,
-    51743700000.0,
-    64316000000.0,
-    82087200000.0
+    20506957000.0,
+    36437333000.0,
+    39336925000.0,
+    28881139000.0
    ],
    "profit": [
-    9316900000.0,
-    24410600000.0,
-    25016400000.0,
-    18693100000.0
+    1207873000.0,
+    3315582000.0,
+    3822590000.0,
+    1710829000.0
    ],
    "years": [
     "2023",
@@ -298,34 +87,63 @@
     "2025",
     "2026"
    ],
-   "rsi": 58.8,
-   "ret5": -1.75
+   "rsi": 46.0,
+   "ret5": -2.34
   },
   {
-   "sym": "MTARTECH",
-   "name": "MTAR Technologies Ltd.",
+   "sym": "ENRIN",
+   "name": "Siemens Energy India Ltd.",
    "industry": "Capital Goods",
-   "exp_net": -1.04,
-   "chance_5pct": 24.3,
-   "close": 6896.5,
+   "exp_net": 0.33,
+   "chance_5pct": 20.4,
+   "close": 3444.0,
    "growth": false,
    "event": "",
    "reasons": [
-    "days since last dividend",
-    "years of rising revenue",
-    "profitable last year"
+    "Nifty vs its 50-day EMA",
+    "share of stocks above their 50-day EMA",
+    "Nifty RSI"
    ],
    "revenue": [
-    5630240000.0,
-    5725980000.0,
-    6646460000.0,
-    8654010000.0
+    47596000000.0,
+    77825000000.0
    ],
    "profit": [
-    1034190000.0,
-    561130000.0,
-    528870000.0,
-    940300000.0
+    6000000000.0,
+    11001000000.0
+   ],
+   "years": [
+    "2024",
+    "2025"
+   ],
+   "rsi": 65.5,
+   "ret5": 0.88
+  },
+  {
+   "sym": "INDIACEM",
+   "name": "India Cements Ltd.",
+   "industry": "Construction Materials",
+   "exp_net": 0.32,
+   "chance_5pct": 26.1,
+   "close": 263.25,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "share of stocks above their 50-day EMA",
+    "Nifty vs its 50-day EMA",
+    "Nifty RSI"
+   ],
+   "revenue": [
+    56000460000.0,
+    49978546000.0,
+    41323444000.0,
+    44544212000.0
+   ],
+   "profit": [
+    -1268948000.0,
+    -2273375000.0,
+    -1436778000.0,
+    -672504000.0
    ],
    "years": [
     "2023",
@@ -333,22 +151,127 @@
     "2025",
     "2026"
    ],
-   "rsi": 57.0,
-   "ret5": -2.89
+   "rsi": 24.2,
+   "ret5": -7.95
+  },
+  {
+   "sym": "BPCL",
+   "name": "Bharat Petroleum Corporation Ltd.",
+   "industry": "Oil Gas & Consumable Fuels",
+   "exp_net": 0.32,
+   "chance_5pct": 14.5,
+   "close": 295.3,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "Nifty vs its 50-day EMA",
+    "share of stocks above their 50-day EMA",
+    "Nifty RSI"
+   ],
+   "revenue": [
+    4662577300000.0,
+    4466662600000.0,
+    4387377700000.0,
+    4503026700000.0
+   ],
+   "profit": [
+    21310500000.0,
+    268588400000.0,
+    133365500000.0,
+    258434500000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 45.0,
+   "ret5": -0.17
+  },
+  {
+   "sym": "COHANCE",
+   "name": "Cohance Lifesciences Ltd.",
+   "industry": "Healthcare",
+   "exp_net": 0.31,
+   "chance_5pct": 29.6,
+   "close": 565.4,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "share of stocks above their 50-day EMA",
+    "Nifty vs its 50-day EMA",
+    "Nifty RSI"
+   ],
+   "revenue": [
+    13311101000.0,
+    10340600000.0,
+    25262200000.0,
+    22038100000.0
+   ],
+   "profit": [
+    4112900000.0,
+    3002800000.0,
+    4873400000.0,
+    1792300000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 66.3,
+   "ret5": -0.89
+  },
+  {
+   "sym": "TEJASNET",
+   "name": "Tejas Networks Ltd.",
+   "industry": "Telecommunication",
+   "exp_net": 0.31,
+   "chance_5pct": 23.5,
+   "close": 390.7,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "Nifty vs its 50-day EMA",
+    "share of stocks above their 50-day EMA",
+    "Nifty RSI"
+   ],
+   "revenue": [
+    9195700000.0,
+    23143200000.0,
+    84549600000.0,
+    10974700000.0
+   ],
+   "profit": [
+    -364100000.0,
+    629800000.0,
+    4465300000.0,
+    -9088900000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 35.7,
+   "ret5": -4.63
   },
   {
    "sym": "CGPOWER",
    "name": "CG Power and Industrial Solutions Ltd.",
    "industry": "Capital Goods",
-   "exp_net": -1.04,
-   "chance_5pct": 14.9,
-   "close": 792.0,
+   "exp_net": 0.31,
+   "chance_5pct": 16.2,
+   "close": 814.0,
    "growth": false,
    "event": "",
    "reasons": [
-    "days since last dividend",
-    "years of rising revenue",
-    "profitable last year"
+    "Nifty vs its 50-day EMA",
+    "share of stocks above their 50-day EMA",
+    "Nifty RSI"
    ],
    "revenue": [
     68946000000.0,
@@ -368,113 +291,208 @@
     "2025",
     "2026"
    ],
-   "rsi": 43.7,
-   "ret5": -2.22
+   "rsi": 52.5,
+   "ret5": 1.26
+  },
+  {
+   "sym": "MTARTECH",
+   "name": "MTAR Technologies Ltd.",
+   "industry": "Capital Goods",
+   "exp_net": 0.31,
+   "chance_5pct": 26.9,
+   "close": 7114.5,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "Nifty vs its 50-day EMA",
+    "share of stocks above their 50-day EMA",
+    "Nifty RSI"
+   ],
+   "revenue": [
+    5630240000.0,
+    5725980000.0,
+    6646460000.0,
+    8654010000.0
+   ],
+   "profit": [
+    1034190000.0,
+    561130000.0,
+    528870000.0,
+    940300000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 61.9,
+   "ret5": -0.99
+  },
+  {
+   "sym": "ACMESOLAR",
+   "name": "ACME Solar Holdings Ltd.",
+   "industry": "Power",
+   "exp_net": 0.3,
+   "chance_5pct": 21.6,
+   "close": 407.8,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "Nifty vs its 50-day EMA",
+    "share of stocks above their 50-day EMA",
+    "Nifty RSI"
+   ],
+   "revenue": [
+    12943970000.0,
+    13188540000.0,
+    14051310000.0,
+    20229590000.0
+   ],
+   "profit": [
+    -31410000.0,
+    6977980000.0,
+    2521080000.0,
+    4989150000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 48.7,
+   "ret5": 2.06
   }
  ],
  "data": {
-  "stocks": 486,
+  "stocks": 485,
   "universe": 496,
   "nse_check": {
-   "checked": 486,
+   "checked": 485,
    "fixed": 0,
-   "added": 486,
+   "added": 0,
    "dropped": [],
-   "date": "2026-12-16"
+   "date": "2026-12-17"
   },
-  "fundamentals": 486
+  "fundamentals": 485
  },
  "test": {
-  "cut": "2025-09-12",
+  "cut": "2025-09-15",
   "rounds": 30,
-  "thr": 0.1972,
-  "q": 0.9,
+  "thr": -0.0656,
+  "q": 0.98,
   "test": {
-   "n": 292,
-   "hit": 20.5,
-   "avg": -0.61,
-   "pf": 0.66,
-   "t": -3.25,
-   "days": 103
+   "n": 559,
+   "hit": 22.7,
+   "avg": -0.22,
+   "pf": 0.86,
+   "t": -1.55,
+   "days": 198
   },
   "pool": {
-   "n": 137288,
+   "n": 137008,
    "hit": 18.5,
    "avg": -0.4,
    "pf": 0.75,
-   "t": -46.2,
+   "t": -47.07,
    "days": 307
   },
-  "random3_avg": -0.4,
-  "ic": 0.0053,
-  "zweek": -1.49,
+  "random3_avg": -0.39,
+  "ic": 0.0076,
+  "zweek": 1.8,
   "growth": {
-   "n": 227,
-   "hit": 18.5,
-   "avg": -0.54,
-   "pf": 0.69,
-   "t": -2.55,
-   "days": 77
+   "n": 481,
+   "hit": 22.5,
+   "avg": -0.25,
+   "pf": 0.84,
+   "t": -1.66,
+   "days": 168
   },
   "years": [
    {
-    "n": 232,
-    "hit": 21.1,
-    "avg": -0.43,
-    "pf": 0.74,
-    "t": -2.03,
-    "days": 79,
+    "n": 459,
+    "hit": 20.0,
+    "avg": -0.54,
+    "pf": 0.7,
+    "t": -3.5,
+    "days": 153,
     "year": 2024,
     "pool_avg": -0.26
    },
    {
-    "n": 207,
-    "hit": 29.0,
-    "avg": -0.15,
-    "pf": 0.92,
-    "t": -0.57,
-    "days": 70,
+    "n": 480,
+    "hit": 25.2,
+    "avg": -0.24,
+    "pf": 0.86,
+    "t": -1.52,
+    "days": 162,
     "year": 2025,
     "pool_avg": -0.3
    },
    {
-    "n": 197,
-    "hit": 24.4,
-    "avg": -0.27,
-    "pf": 0.84,
-    "t": -1.08,
-    "days": 69,
+    "n": 347,
+    "hit": 22.5,
+    "avg": -0.47,
+    "pf": 0.74,
+    "t": -2.52,
+    "days": 130,
     "year": 2026,
-    "pool_avg": -0.4
+    "pool_avg": -0.41
    }
   ]
  },
  "control": {
   "test": {
-   "n": 334,
-   "hit": 19.2,
-   "avg": -0.45,
-   "pf": 0.73,
-   "t": -2.5,
-   "days": 124
+   "n": 471,
+   "hit": 20.0,
+   "avg": -0.22,
+   "pf": 0.85,
+   "t": -1.55,
+   "days": 166
   },
-  "random3_avg": -0.42,
-  "ic": -0.0017
+  "random3_avg": -0.39,
+  "ic": 0.0031
  },
- "date": "2026-12-16",
- "skipped": [],
- "threshold": 0.1972,
+ "date": "2026-12-17",
+ "skipped": [
+  {
+   "sym": "IIFL",
+   "why": "revenue and profit not rising every year"
+  },
+  {
+   "sym": "JWL",
+   "why": "revenue and profit not rising every year"
+  },
+  {
+   "sym": "ENRIN",
+   "why": "revenue and profit not rising every year"
+  },
+  {
+   "sym": "INDIACEM",
+   "why": "revenue and profit not rising every year"
+  },
+  {
+   "sym": "BPCL",
+   "why": "revenue and profit not rising every year"
+  },
+  {
+   "sym": "COHANCE",
+   "why": "revenue and profit not rising every year"
+  }
+ ],
+ "threshold": -0.0656,
  "top_features": [
   "share of stocks above their 50-day EMA",
   "Nifty 1-week return",
+  "Nifty 1-month return",
   "Nifty vs its 50-day EMA",
   "Nifty RSI",
-  "Nifty 1-month return",
   "years of rising revenue",
-  "day of the week",
   "profitable last year",
-  "days since last dividend",
-  "years of rising profit"
+  "day of the week",
+  "years of rising profit",
+  "days since last dividend"
  ],
- "seconds": 83
+ "seconds": 76
 }
