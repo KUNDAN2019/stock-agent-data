@@ -1,12 +1,15 @@
 {
  "version": "ml-1.0",
- "generated_at": "2026-12-22T03:21:56+05:30",
+ "generated_at": "2026-12-22T03:44:27+05:30",
  "status": "NOT PROVEN",
  "why": [
-  "picks lost money on the unseen days (-0.14% per trade)",
-  "could be luck (t = -0.62, needs 1.5+)",
-  "its ranking barely beats chance (same-day rank correlation 0.005, needs 0.02+)",
-  "profitable in only 0 of 3 years"
+  "picks lost money on the unseen days (-0.38% per trade)",
+  "not 0.2%+ better than a random pick (-0.38% vs -0.42%)",
+  "could be luck (t = -1.69, needs 1.5+)",
+  "not better week by week (z = 0.32, needs 1+)",
+  "its ranking barely beats chance (same-day rank correlation -0.0015, needs 0.02+)",
+  "profitable in only 0 of 3 years",
+  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.38% vs -0.38%) \u2013 no real stock-picking skill"
  ],
  "rules": {
   "entry": "next open",
@@ -22,8 +25,8 @@
    "sym": "ENRIN",
    "name": "Siemens Energy India Ltd.",
    "industry": "Capital Goods",
-   "exp_net": -0.99,
-   "chance_5pct": 19.2,
+   "exp_net": -0.95,
+   "chance_5pct": 19.3,
    "close": 3461.7,
    "growth": false,
    "event": "",
@@ -54,7 +57,7 @@
    "sym": "GROWW",
    "name": "Billionbrains Garage Ventures Ltd.",
    "industry": "Financial Services",
-   "exp_net": -1.01,
+   "exp_net": -0.98,
    "chance_5pct": 21.8,
    "close": 240.98,
    "growth": false,
@@ -89,8 +92,8 @@
    "sym": "LGEINDIA",
    "name": "LG Electronics India Ltd.",
    "industry": "Consumer Durables",
-   "exp_net": -1.02,
-   "chance_5pct": 15.8,
+   "exp_net": -1.0,
+   "chance_5pct": 16.2,
    "close": 1664.6,
    "growth": false,
    "event": "",
@@ -124,8 +127,8 @@
    "sym": "NESTLEIND",
    "name": "Nestle India Ltd.",
    "industry": "Fast Moving Consumer Goods",
-   "exp_net": -1.03,
-   "chance_5pct": 11.5,
+   "exp_net": -1.01,
+   "chance_5pct": 11.4,
    "close": 1310.0,
    "growth": false,
    "event": "",
@@ -159,8 +162,8 @@
    "sym": "TATACAP",
    "name": "Tata Capital Ltd.",
    "industry": "Financial Services",
-   "exp_net": -1.06,
-   "chance_5pct": 12.0,
+   "exp_net": -1.01,
+   "chance_5pct": 12.2,
    "close": 336.9,
    "growth": false,
    "event": "",
@@ -194,15 +197,15 @@
    "sym": "RUBICON",
    "name": "Rubicon Research Ltd.",
    "industry": "Healthcare",
-   "exp_net": -1.07,
-   "chance_5pct": 23.7,
+   "exp_net": -1.02,
+   "chance_5pct": 24.1,
    "close": 2079.4,
    "growth": false,
    "event": "",
    "reasons": [
     "years of rising profit",
     "day of the week",
-    "net-profit growth (last year)"
+    "profitable last year"
    ],
    "revenue": [
     3935190000.0,
@@ -226,53 +229,18 @@
    "ret5": 4.01
   },
   {
-   "sym": "PPLPHARMA",
-   "name": "Piramal Pharma Ltd.",
-   "industry": "Healthcare",
-   "exp_net": -1.47,
-   "chance_5pct": 21.0,
-   "close": 269.74,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "days since last dividend",
-    "industry 1-month return",
-    "day of the week"
-   ],
-   "revenue": [
-    70815500000.0,
-    81711600000.0,
-    91511800000.0,
-    88690800000.0
-   ],
-   "profit": [
-    -1864600000.0,
-    178200000.0,
-    911300000.0,
-    -3259400000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 66.1,
-   "ret5": 1.6
-  },
-  {
    "sym": "COHANCE",
    "name": "Cohance Lifesciences Ltd.",
    "industry": "Healthcare",
-   "exp_net": -1.47,
-   "chance_5pct": 26.9,
+   "exp_net": -1.37,
+   "chance_5pct": 26.4,
    "close": 555.4,
    "growth": false,
    "event": "",
    "reasons": [
     "days since last dividend",
-    "industry 1-month return",
-    "day of the week"
+    "day of the week",
+    "industry 1-month return"
    ],
    "revenue": [
     13403288000.0,
@@ -299,15 +267,15 @@
    "sym": "CUPID",
    "name": "Cupid Ltd.",
    "industry": "Fast Moving Consumer Goods",
-   "exp_net": -1.47,
-   "chance_5pct": 26.2,
+   "exp_net": -1.4,
+   "chance_5pct": 26.3,
    "close": 431.7,
    "growth": true,
    "event": "",
    "reasons": [
     "days since last dividend",
     "day of the week",
-    "MACD histogram"
+    "daily range (ATR %)"
    ],
    "revenue": [
     1593272000.0,
@@ -334,15 +302,15 @@
    "sym": "INDIGO",
    "name": "InterGlobe Aviation Ltd.",
    "industry": "Services",
-   "exp_net": -1.48,
-   "chance_5pct": 12.7,
+   "exp_net": -1.4,
+   "chance_5pct": 12.8,
    "close": 5545.0,
    "growth": false,
    "event": "",
    "reasons": [
     "days since last dividend",
     "day of the week",
-    "distance from 52-week high"
+    "range rank"
    ],
    "revenue": [
     544464530000.0,
@@ -364,6 +332,41 @@
    ],
    "rsi": 49.1,
    "ret5": -3.43
+  },
+  {
+   "sym": "CREDITACC",
+   "name": "CreditAccess Grameen Ltd.",
+   "industry": "Financial Services",
+   "exp_net": -1.4,
+   "chance_5pct": 20.5,
+   "close": 903.1,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "days since last dividend",
+    "day of the week",
+    "daily range (ATR %)"
+   ],
+   "revenue": [
+    35451200000.0,
+    51666700000.0,
+    57523300000.0,
+    60589200000.0
+   ],
+   "profit": [
+    8260600000.0,
+    14459300000.0,
+    5314000000.0,
+    7776400000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 30.5,
+   "ret5": -6.36
   }
  ],
  "data": {
@@ -380,64 +383,64 @@
  },
  "test": {
   "cut": "2025-09-17",
-  "rounds": 43,
-  "thr": 0.2903,
+  "rounds": 42,
+  "thr": 0.291,
   "q": 0.9,
   "test": {
-   "n": 245,
-   "hit": 27.3,
-   "avg": -0.14,
-   "pf": 0.91,
-   "t": -0.62,
-   "days": 84
+   "n": 246,
+   "hit": 26.0,
+   "avg": -0.38,
+   "pf": 0.79,
+   "t": -1.69,
+   "days": 85
   },
   "pool": {
    "n": 137368,
    "hit": 18.4,
    "avg": -0.41,
-   "pf": 0.75,
+   "pf": 0.74,
    "t": -48.0,
    "days": 307
   },
   "random3_avg": -0.42,
-  "ic": 0.005,
-  "zweek": 1.23,
+  "ic": -0.0015,
+  "zweek": 0.32,
   "growth": {
-   "n": 220,
-   "hit": 25.5,
-   "avg": 0.04,
-   "pf": 1.03,
-   "t": 0.17,
-   "days": 76
+   "n": 223,
+   "hit": 22.0,
+   "avg": -0.18,
+   "pf": 0.89,
+   "t": -0.81,
+   "days": 77
   },
   "years": [
    {
-    "n": 275,
-    "hit": 25.5,
-    "avg": -0.16,
-    "pf": 0.9,
-    "t": -0.79,
-    "days": 95,
+    "n": 261,
+    "hit": 21.8,
+    "avg": -0.54,
+    "pf": 0.7,
+    "t": -2.65,
+    "days": 91,
     "year": 2024,
     "pool_avg": -0.26
    },
    {
-    "n": 251,
-    "hit": 28.3,
-    "avg": -0.09,
-    "pf": 0.95,
-    "t": -0.4,
-    "days": 85,
+    "n": 224,
+    "hit": 28.1,
+    "avg": -0.19,
+    "pf": 0.89,
+    "t": -0.82,
+    "days": 76,
     "year": 2025,
     "pool_avg": -0.3
    },
    {
-    "n": 207,
-    "hit": 23.7,
-    "avg": -0.42,
-    "pf": 0.77,
-    "t": -1.71,
-    "days": 70,
+    "n": 196,
+    "hit": 29.1,
+    "avg": -0.19,
+    "pf": 0.9,
+    "t": -0.71,
+    "days": 67,
     "year": 2026,
     "pool_avg": -0.41
    }
@@ -445,19 +448,19 @@
  },
  "control": {
   "test": {
-   "n": 212,
-   "hit": 26.9,
+   "n": 234,
+   "hit": 25.6,
    "avg": -0.38,
-   "pf": 0.77,
-   "t": -1.68,
-   "days": 76
+   "pf": 0.78,
+   "t": -1.72,
+   "days": 84
   },
   "random3_avg": -0.44,
-  "ic": 0.0005
+  "ic": -0.0003
  },
  "date": "2026-12-21",
  "skipped": [],
- "threshold": 0.2903,
+ "threshold": 0.291,
  "top_features": [
   "share of stocks above their 50-day EMA",
   "Nifty 1-month return",
@@ -466,9 +469,9 @@
   "Nifty 1-week return",
   "day of the week",
   "years of rising profit",
+  "years of rising revenue",
   "profitable last year",
-  "days since last dividend",
-  "years of rising revenue"
+  "days since last dividend"
  ],
- "seconds": 82
+ "seconds": 87
 }
