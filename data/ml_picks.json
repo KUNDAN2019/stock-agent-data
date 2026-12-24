@@ -1,15 +1,14 @@
 {
  "version": "ml-1.0",
- "generated_at": "2026-12-25T01:11:54+05:30",
+ "generated_at": "2026-12-25T01:45:22+05:30",
  "status": "NOT PROVEN",
  "why": [
-  "picks lost money on the unseen days (-0.33% per trade)",
-  "not 0.2%+ better than a random pick (-0.33% vs -0.42%)",
-  "could be luck (t = -2.44, needs 1.5+)",
-  "not better week by week (z = -0.17, needs 1+)",
-  "its ranking barely beats chance (same-day rank correlation 0.0018, needs 0.02+)",
+  "picks lost money on the unseen days (-0.25% per trade)",
+  "not 0.2%+ better than a random pick (-0.25% vs -0.42%)",
+  "could be luck (t = -1.85, needs 1.5+)",
+  "its ranking barely beats chance (same-day rank correlation 0.0101, needs 0.02+)",
   "profitable in only 0 of 3 years",
-  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.33% vs -0.32%) \u2013 no real stock-picking skill"
+  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.25% vs -0.38%) \u2013 no real stock-picking skill"
  ],
  "rules": {
   "entry": "next open",
@@ -22,10 +21,80 @@
  "picks": [],
  "watch": [
   {
+   "sym": "RUBICON",
+   "name": "Rubicon Research Ltd.",
+   "industry": "Healthcare",
+   "exp_net": -0.79,
+   "chance_5pct": 24.1,
+   "close": 2098.7,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "years of rising profit",
+    "net-profit growth (last year)",
+    "years of rising EPS"
+   ],
+   "revenue": [
+    3935190000.0,
+    8538890000.0,
+    12842720000.0,
+    17539560000.0
+   ],
+   "profit": [
+    null,
+    null,
+    null,
+    2467350000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 62.6,
+   "ret5": -2.75
+  },
+  {
+   "sym": "TATACAP",
+   "name": "Tata Capital Ltd.",
+   "industry": "Financial Services",
+   "exp_net": -0.81,
+   "chance_5pct": 13.5,
+   "close": 337.0,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "years of rising profit",
+    "net-profit growth (last year)",
+    "years of rising EPS"
+   ],
+   "revenue": [
+    136288500000.0,
+    181748200000.0,
+    283113700000.0,
+    315398900000.0
+   ],
+   "profit": [
+    null,
+    null,
+    null,
+    48461000000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 47.6,
+   "ret5": -1.01
+  },
+  {
    "sym": "GROWW",
    "name": "Billionbrains Garage Ventures Ltd.",
    "industry": "Financial Services",
-   "exp_net": -0.91,
+   "exp_net": -0.82,
    "chance_5pct": 21.3,
    "close": 239.82,
    "growth": false,
@@ -33,7 +102,7 @@
    "reasons": [
     "years of rising profit",
     "net-profit growth (last year)",
-    "distance from 52-week high"
+    "years of rising EPS"
    ],
    "revenue": [
     11415260000.0,
@@ -60,15 +129,15 @@
    "sym": "LGEINDIA",
    "name": "LG Electronics India Ltd.",
    "industry": "Consumer Durables",
-   "exp_net": -0.91,
-   "chance_5pct": 14.9,
+   "exp_net": -0.82,
+   "chance_5pct": 15.1,
    "close": 1658.6,
    "growth": false,
    "event": "",
    "reasons": [
     "years of rising profit",
     "net-profit growth (last year)",
-    "distance from 52-week high"
+    "years of rising EPS"
    ],
    "revenue": [
     198645930000.0,
@@ -92,53 +161,18 @@
    "ret5": -6.72
   },
   {
-   "sym": "RUBICON",
-   "name": "Rubicon Research Ltd.",
-   "industry": "Healthcare",
-   "exp_net": -0.92,
-   "chance_5pct": 24.5,
-   "close": 2098.7,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "years of rising profit",
-    "net-profit growth (last year)",
-    "distance from 52-week high"
-   ],
-   "revenue": [
-    3935190000.0,
-    8538890000.0,
-    12842720000.0,
-    17539560000.0
-   ],
-   "profit": [
-    null,
-    null,
-    null,
-    2467350000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 62.6,
-   "ret5": -2.75
-  },
-  {
    "sym": "NESTLEIND",
    "name": "Nestle India Ltd.",
    "industry": "Fast Moving Consumer Goods",
-   "exp_net": -0.95,
-   "chance_5pct": 12.7,
+   "exp_net": -0.84,
+   "chance_5pct": 12.6,
    "close": 1281.5,
    "growth": false,
    "event": "",
    "reasons": [
     "years of rising profit",
     "net-profit growth (last year)",
-    "range rank"
+    "years of rising EPS"
    ],
    "revenue": [
     147405900000.0,
@@ -162,46 +196,11 @@
    "ret5": -1.57
   },
   {
-   "sym": "TATACAP",
-   "name": "Tata Capital Ltd.",
-   "industry": "Financial Services",
-   "exp_net": -0.96,
-   "chance_5pct": 13.6,
-   "close": 337.0,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "years of rising profit",
-    "net-profit growth (last year)",
-    "profitable last year"
-   ],
-   "revenue": [
-    136288500000.0,
-    181748200000.0,
-    283113700000.0,
-    315398900000.0
-   ],
-   "profit": [
-    null,
-    null,
-    null,
-    48461000000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 47.6,
-   "ret5": -1.01
-  },
-  {
    "sym": "ENRIN",
    "name": "Siemens Energy India Ltd.",
    "industry": "Capital Goods",
-   "exp_net": -0.99,
-   "chance_5pct": 20.2,
+   "exp_net": -0.86,
+   "chance_5pct": 20.1,
    "close": 3320.2,
    "growth": false,
    "event": "",
@@ -229,30 +228,30 @@
    "ret5": -3.59
   },
   {
-   "sym": "PWL",
-   "name": "Physicswallah Ltd.",
-   "industry": "Consumer Services",
-   "exp_net": -1.24,
-   "chance_5pct": 25.0,
-   "close": 143.14,
+   "sym": "ASTERDM",
+   "name": "Aster DM Quality Care Ltd.",
+   "industry": "Healthcare",
+   "exp_net": -1.16,
+   "chance_5pct": 21.9,
+   "close": 875.05,
    "growth": false,
    "event": "",
    "reasons": [
+    "days since last dividend",
     "net-profit growth (last year)",
-    "share of stocks above their 50-day EMA",
-    "distance from 52-week high"
+    "years of rising EPS"
    ],
    "revenue": [
-    7443180000.0,
-    19407100000.0,
-    28866400000.0,
-    38995400000.0
+    29940500000.0,
+    36989000000.0,
+    41384600000.0,
+    46432200000.0
    ],
    "profit": [
-    -814470000.0,
-    -10404300000.0,
-    -2159000000.0,
-    -224900000.0
+    4249100000.0,
+    1292800000.0,
+    53778300000.0,
+    3881400000.0
    ],
    "years": [
     "2023",
@@ -260,34 +259,34 @@
     "2025",
     "2026"
    ],
-   "rsi": 54.1,
-   "ret5": 1.07
+   "rsi": 65.9,
+   "ret5": 1.7
   },
   {
-   "sym": "URBANCO",
-   "name": "Urban Company Ltd.",
-   "industry": "Consumer Services",
-   "exp_net": -1.26,
-   "chance_5pct": 27.6,
-   "close": 200.67,
+   "sym": "INDIGO",
+   "name": "InterGlobe Aviation Ltd.",
+   "industry": "Services",
+   "exp_net": -1.19,
+   "chance_5pct": 15.1,
+   "close": 5300.0,
    "growth": false,
    "event": "",
    "reasons": [
+    "days since last dividend",
     "net-profit growth (last year)",
-    "share of stocks above their 50-day EMA",
     "distance from 52-week high"
    ],
    "revenue": [
-    6365970000.0,
-    8280180000.0,
-    11444700000.0,
-    15555400000.0
+    544464530000.0,
+    689043000000.0,
+    808029000000.0,
+    849619000000.0
    ],
    "profit": [
-    -3124840000.0,
-    -927720000.0,
-    2397600000.0,
-    -2348100000.0
+    -3057890000.0,
+    81725000000.0,
+    72584000000.0,
+    -23919000000.0
    ],
    "years": [
     "2023",
@@ -295,15 +294,15 @@
     "2025",
     "2026"
    ],
-   "rsi": 60.5,
-   "ret5": 4.87
+   "rsi": 37.9,
+   "ret5": -7.18
   },
   {
    "sym": "TEJASNET",
    "name": "Tejas Networks Ltd.",
    "industry": "Telecommunication",
-   "exp_net": -1.26,
-   "chance_5pct": 22.8,
+   "exp_net": -1.19,
+   "chance_5pct": 22.3,
    "close": 391.5,
    "growth": false,
    "event": "",
@@ -334,30 +333,30 @@
    "ret5": 0.2
   },
   {
-   "sym": "ASTERDM",
-   "name": "Aster DM Quality Care Ltd.",
+   "sym": "COHANCE",
+   "name": "Cohance Lifesciences Ltd.",
    "industry": "Healthcare",
-   "exp_net": -1.26,
-   "chance_5pct": 21.9,
-   "close": 875.05,
+   "exp_net": -1.2,
+   "chance_5pct": 27.8,
+   "close": 601.15,
    "growth": false,
    "event": "",
    "reasons": [
     "days since last dividend",
     "net-profit growth (last year)",
-    "industry 1-month return"
+    "years of rising EPS"
    ],
    "revenue": [
-    29940500000.0,
-    36989000000.0,
-    41384600000.0,
-    46432200000.0
+    13403288000.0,
+    10513500000.0,
+    26085000000.0,
+    22685500000.0
    ],
    "profit": [
-    4249100000.0,
-    1292800000.0,
-    53778300000.0,
-    3881400000.0
+    4112900000.0,
+    3002800000.0,
+    4873400000.0,
+    1792300000.0
    ],
    "years": [
     "2023",
@@ -365,8 +364,8 @@
     "2025",
     "2026"
    ],
-   "rsi": 65.9,
-   "ret5": 1.7
+   "rsi": 71.6,
+   "ret5": 6.32
   }
  ],
  "data": {
@@ -387,12 +386,12 @@
   "thr": -0.139,
   "q": 0.9,
   "test": {
-   "n": 625,
-   "hit": 22.6,
-   "avg": -0.33,
-   "pf": 0.8,
-   "t": -2.44,
-   "days": 215
+   "n": 666,
+   "hit": 25.1,
+   "avg": -0.25,
+   "pf": 0.85,
+   "t": -1.85,
+   "days": 228
   },
   "pool": {
    "n": 137440,
@@ -403,44 +402,44 @@
    "days": 307
   },
   "random3_avg": -0.42,
-  "ic": 0.0018,
-  "zweek": -0.17,
+  "ic": 0.0101,
+  "zweek": 1.06,
   "growth": {
-   "n": 598,
-   "hit": 20.6,
-   "avg": -0.48,
-   "pf": 0.72,
-   "t": -3.58,
-   "days": 206
+   "n": 609,
+   "hit": 22.7,
+   "avg": -0.31,
+   "pf": 0.82,
+   "t": -2.26,
+   "days": 212
   },
   "years": [
    {
-    "n": 592,
-    "hit": 23.0,
-    "avg": -0.14,
-    "pf": 0.91,
-    "t": -1.04,
-    "days": 198,
+    "n": 579,
+    "hit": 21.2,
+    "avg": -0.49,
+    "pf": 0.72,
+    "t": -3.6,
+    "days": 194,
     "year": 2024,
     "pool_avg": -0.26
    },
    {
-    "n": 531,
-    "hit": 26.2,
-    "avg": -0.06,
-    "pf": 0.96,
-    "t": -0.37,
-    "days": 181,
+    "n": 547,
+    "hit": 22.1,
+    "avg": -0.31,
+    "pf": 0.82,
+    "t": -2.17,
+    "days": 184,
     "year": 2025,
     "pool_avg": -0.3
    },
    {
-    "n": 457,
-    "hit": 24.1,
-    "avg": -0.46,
-    "pf": 0.75,
-    "t": -2.81,
-    "days": 160,
+    "n": 447,
+    "hit": 24.4,
+    "avg": -0.59,
+    "pf": 0.7,
+    "t": -3.52,
+    "days": 156,
     "year": 2026,
     "pool_avg": -0.42
    }
@@ -448,15 +447,15 @@
  },
  "control": {
   "test": {
-   "n": 702,
-   "hit": 16.2,
-   "avg": -0.32,
-   "pf": 0.79,
-   "t": -2.72,
-   "days": 238
+   "n": 691,
+   "hit": 17.1,
+   "avg": -0.38,
+   "pf": 0.76,
+   "t": -3.14,
+   "days": 236
   },
   "random3_avg": -0.43,
-  "ic": -0.0027
+  "ic": -0.0012
  },
  "date": "2026-12-24",
  "skipped": [],
@@ -473,5 +472,5 @@
   "days since last dividend",
   "profitable last year"
  ],
- "seconds": 81
+ "seconds": 62
 }
