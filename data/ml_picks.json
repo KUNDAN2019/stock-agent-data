@@ -1,15 +1,15 @@
 {
  "version": "ml-1.0",
- "generated_at": "2026-12-24T19:19:28+05:30",
+ "generated_at": "2026-12-24T21:35:38+05:30",
  "status": "NOT PROVEN",
  "why": [
-  "picks lost money on the unseen days (-0.41% per trade)",
-  "not 0.2%+ better than a random pick (-0.41% vs -0.42%)",
-  "could be luck (t = -3.07, needs 1.5+)",
-  "not better week by week (z = -0.51, needs 1+)",
-  "its ranking barely beats chance (same-day rank correlation 0.0016, needs 0.02+)",
+  "picks lost money on the unseen days (-0.27% per trade)",
+  "not 0.2%+ better than a random pick (-0.27% vs -0.42%)",
+  "could be luck (t = -2.06, needs 1.5+)",
+  "not better week by week (z = 0.99, needs 1+)",
+  "its ranking barely beats chance (same-day rank correlation 0.0083, needs 0.02+)",
   "profitable in only 0 of 3 years",
-  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.41% vs -0.31%) \u2013 no real stock-picking skill"
+  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.27% vs -0.29%) \u2013 no real stock-picking skill"
  ],
  "rules": {
   "entry": "next open",
@@ -22,18 +22,53 @@
  "picks": [],
  "watch": [
   {
+   "sym": "JWL",
+   "name": "Jupiter Wagons Ltd.",
+   "industry": "Capital Goods",
+   "exp_net": -0.09,
+   "chance_5pct": 23.9,
+   "close": 195.94,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "share of stocks above their 50-day EMA",
+    "days since last dividend",
+    "Nifty vs its 50-day EMA"
+   ],
+   "revenue": [
+    20682474000.0,
+    36437333000.0,
+    39632795000.0,
+    29157031000.0
+   ],
+   "profit": [
+    1207873000.0,
+    3315582000.0,
+    3822590000.0,
+    1710829000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 42.3,
+   "ret5": -2.13
+  },
+  {
    "sym": "IIFL",
    "name": "IIFL Finance Ltd.",
    "industry": "Financial Services",
-   "exp_net": -0.12,
-   "chance_5pct": 27.7,
+   "exp_net": -0.09,
+   "chance_5pct": 27.8,
    "close": 474.95,
    "growth": false,
    "event": "",
    "reasons": [
     "share of stocks above their 50-day EMA",
     "days since last dividend",
-    "Nifty RSI"
+    "Nifty vs its 50-day EMA"
    ],
    "revenue": [
     82696900000.0,
@@ -60,7 +95,7 @@
    "sym": "CREDITACC",
    "name": "CreditAccess Grameen Ltd.",
    "industry": "Financial Services",
-   "exp_net": -0.13,
+   "exp_net": -0.09,
    "chance_5pct": 23.6,
    "close": 866.2,
    "growth": false,
@@ -68,7 +103,7 @@
    "reasons": [
     "share of stocks above their 50-day EMA",
     "days since last dividend",
-    "Nifty RSI"
+    "Nifty vs its 50-day EMA"
    ],
    "revenue": [
     35451200000.0,
@@ -92,53 +127,18 @@
    "ret5": -8.96
   },
   {
-   "sym": "JWL",
-   "name": "Jupiter Wagons Ltd.",
-   "industry": "Capital Goods",
-   "exp_net": -0.13,
-   "chance_5pct": 23.7,
-   "close": 195.94,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "share of stocks above their 50-day EMA",
-    "days since last dividend",
-    "Nifty RSI"
-   ],
-   "revenue": [
-    20682474000.0,
-    36437333000.0,
-    39632795000.0,
-    29157031000.0
-   ],
-   "profit": [
-    1207873000.0,
-    3315582000.0,
-    3822590000.0,
-    1710829000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 42.3,
-   "ret5": -2.13
-  },
-  {
    "sym": "MANKIND",
    "name": "Mankind Pharma Ltd.",
    "industry": "Healthcare",
-   "exp_net": -0.15,
-   "chance_5pct": 12.2,
+   "exp_net": -0.11,
+   "chance_5pct": 12.1,
    "close": 2810.0,
    "growth": false,
    "event": "",
    "reasons": [
-    "days since last dividend",
     "share of stocks above their 50-day EMA",
-    "Nifty RSI"
+    "days since last dividend",
+    "Nifty vs its 50-day EMA"
    ],
    "revenue": [
     87494330000.0,
@@ -162,53 +162,18 @@
    "ret5": -0.02
   },
   {
-   "sym": "ACMESOLAR",
-   "name": "ACME Solar Holdings Ltd.",
-   "industry": "Power",
-   "exp_net": -0.15,
-   "chance_5pct": 21.4,
-   "close": 404.9,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "days since last dividend",
-    "share of stocks above their 50-day EMA",
-    "Nifty RSI"
-   ],
-   "revenue": [
-    13613730000.0,
-    14662670000.0,
-    15752410000.0,
-    25070800000.0
-   ],
-   "profit": [
-    -31410000.0,
-    6977980000.0,
-    2521080000.0,
-    4989150000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 48.1,
-   "ret5": -0.71
-  },
-  {
    "sym": "POONAWALLA",
    "name": "Poonawalla Fincorp Ltd.",
    "industry": "Financial Services",
-   "exp_net": -0.15,
-   "chance_5pct": 20.2,
+   "exp_net": -0.11,
+   "chance_5pct": 20.7,
    "close": 532.2,
    "growth": false,
    "event": "",
    "reasons": [
-    "days since last dividend",
     "share of stocks above their 50-day EMA",
-    "Nifty RSI"
+    "days since last dividend",
+    "Nifty vs its 50-day EMA"
    ],
    "revenue": [
     19385800000.0,
@@ -235,15 +200,15 @@
    "sym": "FSL",
    "name": "Firstsource Solutions Ltd.",
    "industry": "Services",
-   "exp_net": -0.15,
-   "chance_5pct": 20.9,
+   "exp_net": -0.11,
+   "chance_5pct": 21.2,
    "close": 292.9,
    "growth": true,
    "event": "",
    "reasons": [
-    "days since last dividend",
     "share of stocks above their 50-day EMA",
-    "Nifty RSI"
+    "days since last dividend",
+    "Nifty vs its 50-day EMA"
    ],
    "revenue": [
     60223180000.0,
@@ -267,88 +232,18 @@
    "ret5": -0.32
   },
   {
-   "sym": "J&KBANK",
-   "name": "Jammu & Kashmir Bank Ltd.",
-   "industry": "Financial Services",
-   "exp_net": -0.15,
-   "chance_5pct": 25.5,
-   "close": 137.68,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "share of stocks above their 50-day EMA",
-    "days since last dividend",
-    "Nifty RSI"
-   ],
-   "revenue": [
-    54263786000.0,
-    59659983000.0,
-    70295876000.0,
-    68739437000.0
-   ],
-   "profit": [
-    11805170000.0,
-    17712245000.0,
-    20817862000.0,
-    23594983000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 45.3,
-   "ret5": -2.95
-  },
-  {
-   "sym": "INDIACEM",
-   "name": "India Cements Ltd.",
-   "industry": "Construction Materials",
-   "exp_net": -0.15,
-   "chance_5pct": 23.8,
-   "close": 251.25,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "share of stocks above their 50-day EMA",
-    "days since last dividend",
-    "Nifty RSI"
-   ],
-   "revenue": [
-    56482459000.0,
-    49978546000.0,
-    41405287000.0,
-    44846923000.0
-   ],
-   "profit": [
-    -1268948000.0,
-    -2273375000.0,
-    -1436778000.0,
-    -672504000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 24.2,
-   "ret5": -4.56
-  },
-  {
    "sym": "MTARTECH",
    "name": "MTAR Technologies Ltd.",
    "industry": "Capital Goods",
-   "exp_net": -0.16,
-   "chance_5pct": 24.1,
+   "exp_net": -0.12,
+   "chance_5pct": 23.9,
    "close": 7366.5,
    "growth": false,
    "event": "",
    "reasons": [
-    "days since last dividend",
     "share of stocks above their 50-day EMA",
-    "Nifty RSI"
+    "days since last dividend",
+    "Nifty vs its 50-day EMA"
    ],
    "revenue": [
     5737510000.0,
@@ -370,6 +265,111 @@
    ],
    "rsi": 66.8,
    "ret5": 3.54
+  },
+  {
+   "sym": "ACMESOLAR",
+   "name": "ACME Solar Holdings Ltd.",
+   "industry": "Power",
+   "exp_net": -0.12,
+   "chance_5pct": 21.8,
+   "close": 404.9,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "share of stocks above their 50-day EMA",
+    "days since last dividend",
+    "Nifty vs its 50-day EMA"
+   ],
+   "revenue": [
+    13613730000.0,
+    14662670000.0,
+    15752410000.0,
+    25070800000.0
+   ],
+   "profit": [
+    -31410000.0,
+    6977980000.0,
+    2521080000.0,
+    4989150000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 48.1,
+   "ret5": -0.71
+  },
+  {
+   "sym": "MOTILALOFS",
+   "name": "Motilal Oswal Financial Services Ltd.",
+   "industry": "Financial Services",
+   "exp_net": -0.12,
+   "chance_5pct": 21.4,
+   "close": 1289.4,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "share of stocks above their 50-day EMA",
+    "days since last dividend",
+    "Nifty vs its 50-day EMA"
+   ],
+   "revenue": [
+    41771200000.0,
+    71047100000.0,
+    83390500000.0,
+    93739700000.0
+   ],
+   "profit": [
+    9316900000.0,
+    24410600000.0,
+    25016400000.0,
+    18693100000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 59.5,
+   "ret5": 0.21
+  },
+  {
+   "sym": "J&KBANK",
+   "name": "Jammu & Kashmir Bank Ltd.",
+   "industry": "Financial Services",
+   "exp_net": -0.12,
+   "chance_5pct": 25.4,
+   "close": 137.68,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "share of stocks above their 50-day EMA",
+    "days since last dividend",
+    "Nifty vs its 50-day EMA"
+   ],
+   "revenue": [
+    54263786000.0,
+    59659983000.0,
+    70295876000.0,
+    68739437000.0
+   ],
+   "profit": [
+    11805170000.0,
+    17712245000.0,
+    20817862000.0,
+    23594983000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 45.3,
+   "ret5": -2.95
   }
  ],
  "data": {
@@ -380,22 +380,22 @@
    "fixed": 0,
    "added": 0,
    "dropped": [],
-   "date": "2026-12-23"
+   "date": "2026-12-24"
   },
   "fundamentals": 486
  },
  "test": {
   "cut": "2025-09-22",
   "rounds": 30,
-  "thr": -0.1391,
+  "thr": -0.139,
   "q": 0.9,
   "test": {
-   "n": 643,
-   "hit": 23.2,
-   "avg": -0.41,
-   "pf": 0.77,
-   "t": -3.07,
-   "days": 222
+   "n": 673,
+   "hit": 23.6,
+   "avg": -0.27,
+   "pf": 0.84,
+   "t": -2.06,
+   "days": 231
   },
   "pool": {
    "n": 137440,
@@ -406,43 +406,43 @@
    "days": 307
   },
   "random3_avg": -0.42,
-  "ic": 0.0016,
-  "zweek": -0.51,
+  "ic": 0.0083,
+  "zweek": 0.99,
   "growth": {
-   "n": 602,
-   "hit": 22.1,
-   "avg": -0.39,
+   "n": 632,
+   "hit": 19.8,
+   "avg": -0.37,
    "pf": 0.77,
-   "t": -2.89,
-   "days": 205
+   "t": -2.9,
+   "days": 217
   },
   "years": [
    {
-    "n": 591,
-    "hit": 22.3,
-    "avg": -0.35,
-    "pf": 0.79,
-    "t": -2.52,
-    "days": 198,
+    "n": 554,
+    "hit": 18.8,
+    "avg": -0.41,
+    "pf": 0.75,
+    "t": -3.04,
+    "days": 186,
     "year": 2024,
     "pool_avg": -0.26
    },
    {
-    "n": 525,
+    "n": 526,
     "hit": 23.4,
     "avg": -0.14,
     "pf": 0.91,
-    "t": -0.95,
-    "days": 178,
+    "t": -0.97,
+    "days": 177,
     "year": 2025,
     "pool_avg": -0.3
    },
    {
-    "n": 441,
-    "hit": 22.0,
-    "avg": -0.67,
-    "pf": 0.66,
-    "t": -4.05,
+    "n": 442,
+    "hit": 22.4,
+    "avg": -0.61,
+    "pf": 0.69,
+    "t": -3.66,
     "days": 156,
     "year": 2026,
     "pool_avg": -0.42
@@ -451,18 +451,22 @@
  },
  "control": {
   "test": {
-   "n": 707,
-   "hit": 16.7,
-   "avg": -0.31,
-   "pf": 0.8,
-   "t": -2.53,
+   "n": 714,
+   "hit": 16.1,
+   "avg": -0.29,
+   "pf": 0.81,
+   "t": -2.38,
    "days": 241
   },
   "random3_avg": -0.43,
-  "ic": -0.0016
+  "ic": -0.0023
  },
  "date": "2026-12-24",
  "skipped": [
+  {
+   "sym": "JWL",
+   "why": "revenue and profit not rising every year"
+  },
   {
    "sym": "IIFL",
    "why": "revenue and profit not rising every year"
@@ -472,11 +476,19 @@
    "why": "revenue and profit not rising every year"
   },
   {
-   "sym": "JWL",
+   "sym": "MANKIND",
+   "why": "revenue and profit not rising every year"
+  },
+  {
+   "sym": "POONAWALLA",
+   "why": "revenue and profit not rising every year"
+  },
+  {
+   "sym": "MTARTECH",
    "why": "revenue and profit not rising every year"
   }
  ],
- "threshold": -0.1391,
+ "threshold": -0.139,
  "top_features": [
   "share of stocks above their 50-day EMA",
   "Nifty 1-month return",
@@ -487,7 +499,7 @@
   "years of rising profit",
   "years of rising revenue",
   "days since last dividend",
-  "profitable last year"
+  "1-year return"
  ],
- "seconds": 61
+ "seconds": 62
 }
