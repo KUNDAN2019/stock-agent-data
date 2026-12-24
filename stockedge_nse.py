@@ -484,10 +484,38 @@ def merge_with_previous(out):
     return out, not same
 
 
-def main():
-    sess = requests.Session()
-    today = dt.datetime.now(IST).date()
-    errors, fo, day = [], None, None
+# ---------------------------------------------------------------- when a run that got nothing is a real failure
+# NSE sometimes does not answer GitHub's servers for a few minutes. A run that gets nothing keeps the previous file.
+# That only matters when the file is missing a trading day that is due by now, so only then does the run fail
+# (red in GitHub, with an email). Otherwise it ends OK with a warning, because nothing is missing.
+DUE_BY_HM = (21, 0)   # from 9 PM IST the day's NSE files are expected in the file (they normally come out ~7-8 PM)
+
+
+def nse_holidays():
+    """Weekdays NSE is shut: days this script's history found no NSE file for, plus the NSE holiday list that the
+    other screener saves in data/latest.json (only read here, never changed)."""
+    out = set(load_history().get("skip") or [])
+    try:
+        with open(os.path.join(os.path.dirname(OUT), "latest.json")) as f:
+            out.update(x for x in (json.load(f).get("holidays") or []) if isinstance(x, str))
+    except Exception:
+        pass
+    return out
+
+
+def due_day(now, holidays):
+    """The latest trading day whose NSE files should already be in the file at `now` (IST)."""
+    d = now.date()
+    if (now.hour, now.minute) < DUE_BY_HM:
+        d -= dt.timedelta(days=1)
+    while d.weekday() >= 5 or d.isoformat() in holidays:
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def find_fo(sess, today):
+    """Newest F&O bhavcopy of the last few weekdays -> (fo, day, errors)."""
+    errors = []
     for back in range(0, 6):
         d = today - dt.timedelta(days=back)
         if d.weekday() >= 5:
@@ -495,14 +523,43 @@ def main():
         print(f"Trying F&O bhavcopy for {d}")
         r = get(sess, fo_url(d))
         if r:
+            fo = None
             try:
                 with zipfile.ZipFile(io.BytesIO(r.content)) as z:
                     fo = parse_fo(z.read(z.namelist()[0]).decode("utf-8", "replace"), d.isoformat())
             except Exception as e:
                 errors.append(f"F&O parse failed for {d}: {e}")
             if fo:
-                day = d
-                break
+                return fo, d, errors
+    return None, None, errors
+
+
+def keep_previous_exit_code(now):
+    """Exit code for a run that got no F&O file and kept the previous one: 0 if that file already has the day due."""
+    want = due_day(now, nse_holidays())
+    try:
+        with open(OUT) as f:
+            have = json.load(f).get("date")
+    except Exception:
+        have = None
+    if have and have >= want.isoformat():
+        print(f"::warning::NSE did not answer this run, but stockedge_latest.json already has {have}, "
+              f"the latest trading day due by now - nothing is missing")
+        return 0
+    print(f"::error::NSE did not answer and stockedge_latest.json has {have or 'no day'} while {want} is due - "
+          f"the Sheet stays a day behind until a later run gets it")
+    return 1
+
+
+def main():
+    sess = requests.Session()
+    today = dt.datetime.now(IST).date()
+    fo, day, errors = find_fo(sess, today)
+    if not fo and time.time() - START < 150:
+        print("NSE gave no F&O file - waiting 45 s and trying once more")
+        time.sleep(45)
+        sess = requests.Session()
+        fo, day, errors = find_fo(sess, today)
     if not fo:
         errors.append("F&O bhavcopy not reachable from GitHub")
     out = {"generated_at": dt.datetime.now(IST).isoformat(timespec="seconds"), "date": day.isoformat() if day else None,
@@ -532,7 +589,7 @@ def main():
     if not fo and os.path.exists(OUT):
         print("No new data – keeping previous latest.json")
         print("Errors:", errors)
-        return 1
+        return keep_previous_exit_code(dt.datetime.now(IST))
     out, changed = merge_with_previous(out)
     try:
         update_history(sess, out, today)
