@@ -1,14 +1,15 @@
 {
  "version": "ml-1.0",
- "generated_at": "2026-12-28T21:35:24+05:30",
+ "generated_at": "2026-12-29T05:01:50+05:30",
  "status": "NOT PROVEN",
  "why": [
-  "picks lost money on the unseen days (-0.19% per trade)",
-  "could be luck (t = -1.22, needs 1.5+)",
-  "not better week by week (z = 0.82, needs 1+)",
-  "its ranking barely beats chance (same-day rank correlation -0.002, needs 0.02+)",
+  "picks lost money on the unseen days (-0.57% per trade)",
+  "not 0.2%+ better than a random pick (-0.57% vs -0.44%)",
+  "could be luck (t = -3.26, needs 1.5+)",
+  "not better week by week (z = -0.45, needs 1+)",
+  "its ranking barely beats chance (same-day rank correlation -0.0001, needs 0.02+)",
   "profitable in only 0 of 3 years",
-  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.19% vs -0.29%) \u2013 no real stock-picking skill"
+  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.57% vs -0.57%) \u2013 no real stock-picking skill"
  ],
  "rules": {
   "entry": "next open",
@@ -21,65 +22,30 @@
  "picks": [],
  "watch": [
   {
-   "sym": "OLECTRA",
-   "name": "Olectra Greentech Ltd.",
-   "industry": "Automobile and Auto Components",
-   "exp_net": -0.02,
-   "chance_5pct": 25.6,
-   "close": 1015.3,
-   "growth": true,
-   "event": "",
-   "reasons": [
-    "share of stocks above their 50-day EMA",
-    "Nifty RSI",
-    "today's gap"
-   ],
-   "revenue": [
-    10907608000.0,
-    11541354000.0,
-    18018968000.0,
-    23121678000.0
-   ],
-   "profit": [
-    655945000.0,
-    768334000.0,
-    1388865000.0,
-    1774942000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 53.3,
-   "ret5": 7.8
-  },
-  {
-   "sym": "COHANCE",
-   "name": "Cohance Lifesciences Ltd.",
+   "sym": "RUBICON",
+   "name": "Rubicon Research Ltd.",
    "industry": "Healthcare",
-   "exp_net": -0.05,
-   "chance_5pct": 27.3,
-   "close": 600.15,
+   "exp_net": -0.79,
+   "chance_5pct": 26.2,
+   "close": 2042.5,
    "growth": false,
    "event": "",
    "reasons": [
-    "Nifty RSI",
+    "years of rising profit",
     "share of stocks above their 50-day EMA",
-    "days since last dividend"
+    "net-profit growth (last year)"
    ],
    "revenue": [
-    13403288000.0,
-    10513500000.0,
-    26085000000.0,
-    22685500000.0
+    3935190000.0,
+    8538890000.0,
+    12842720000.0,
+    17539560000.0
    ],
    "profit": [
-    4112900000.0,
-    3002800000.0,
-    4873400000.0,
-    1792300000.0
+    null,
+    null,
+    null,
+    2467350000.0
    ],
    "years": [
     "2023",
@@ -87,34 +53,69 @@
     "2025",
     "2026"
    ],
-   "rsi": 71.2,
-   "ret5": 6.21
+   "rsi": 56.5,
+   "ret5": -6.78
   },
   {
-   "sym": "J&KBANK",
-   "name": "Jammu & Kashmir Bank Ltd.",
+   "sym": "LGEINDIA",
+   "name": "LG Electronics India Ltd.",
+   "industry": "Consumer Durables",
+   "exp_net": -0.81,
+   "chance_5pct": 15.2,
+   "close": 1627.7,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "years of rising profit",
+    "net-profit growth (last year)",
+    "profitable last year"
+   ],
+   "revenue": [
+    198645930000.0,
+    213520000000.0,
+    246306280000.0,
+    249328090000.0
+   ],
+   "profit": [
+    null,
+    null,
+    null,
+    16850930000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 34.4,
+   "ret5": -8.85
+  },
+  {
+   "sym": "GROWW",
+   "name": "Billionbrains Garage Ventures Ltd.",
    "industry": "Financial Services",
-   "exp_net": -0.05,
-   "chance_5pct": 24.4,
-   "close": 136.51,
+   "exp_net": -0.82,
+   "chance_5pct": 20.2,
+   "close": 240.2,
    "growth": false,
    "event": "",
    "reasons": [
-    "Nifty RSI",
-    "share of stocks above their 50-day EMA",
-    "days since last dividend"
+    "years of rising profit",
+    "net-profit growth (last year)",
+    "profitable last year"
    ],
    "revenue": [
-    54263786000.0,
-    59659983000.0,
-    70295876000.0,
-    68739437000.0
+    11415260000.0,
+    26092810000.0,
+    39017230000.0,
+    46445790000.0
    ],
    "profit": [
-    11805170000.0,
-    17712245000.0,
-    20817862000.0,
-    23594983000.0
+    null,
+    null,
+    null,
+    20830000000.0
    ],
    "years": [
     "2023",
@@ -122,34 +123,34 @@
     "2025",
     "2026"
    ],
-   "rsi": 44.0,
-   "ret5": -2.94
+   "rsi": 59.5,
+   "ret5": -2.41
   },
   {
-   "sym": "IIFL",
-   "name": "IIFL Finance Ltd.",
+   "sym": "TATACAP",
+   "name": "Tata Capital Ltd.",
    "industry": "Financial Services",
-   "exp_net": -0.05,
-   "chance_5pct": 28.2,
-   "close": 486.75,
+   "exp_net": -0.82,
+   "chance_5pct": 13.6,
+   "close": 340.85,
    "growth": false,
    "event": "",
    "reasons": [
-    "Nifty RSI",
-    "share of stocks above their 50-day EMA",
-    "days since last dividend"
+    "years of rising profit",
+    "net-profit growth (last year)",
+    "profitable last year"
    ],
    "revenue": [
-    82696900000.0,
-    102497600000.0,
-    102109000000.0,
-    133508000000.0
+    136288500000.0,
+    181748200000.0,
+    283113700000.0,
+    315398900000.0
    ],
    "profit": [
-    15003000000.0,
-    17635400000.0,
-    3787700000.0,
-    16608000000.0
+    null,
+    null,
+    null,
+    48461000000.0
    ],
    "years": [
     "2023",
@@ -157,69 +158,101 @@
     "2025",
     "2026"
    ],
-   "rsi": 37.1,
-   "ret5": -6.96
+   "rsi": 52.5,
+   "ret5": -0.76
   },
   {
-   "sym": "WELSPUNLIV",
-   "name": "Welspun Living Ltd.",
-   "industry": "Textiles",
-   "exp_net": -0.05,
-   "chance_5pct": 25.4,
-   "close": 265.0,
+   "sym": "NESTLEIND",
+   "name": "Nestle India Ltd.",
+   "industry": "Fast Moving Consumer Goods",
+   "exp_net": -0.87,
+   "chance_5pct": 12.8,
+   "close": 1293.4,
    "growth": false,
    "event": "",
    "reasons": [
-    "Nifty RSI",
-    "share of stocks above their 50-day EMA",
-    "daily range (ATR %)"
+    "years of rising profit",
+    "net-profit growth (last year)",
+    "share of stocks above their 50-day EMA"
    ],
    "revenue": [
-    80937600000.0,
-    96792400000.0,
-    105450900000.0,
-    93991100000.0
+    147405900000.0,
+    168969600000.0,
+    200775000000.0,
+    230714600000.0
    ],
    "profit": [
-    1988300000.0,
-    6811000000.0,
-    6391600000.0,
-    2044400000.0
+    21184100000.0,
+    23905200000.0,
+    32075900000.0,
+    null
    ],
    "years": [
-    "2023",
-    "2024",
+    "2021",
+    "2022",
     "2025",
     "2026"
    ],
-   "rsi": 44.8,
-   "ret5": -8.9
+   "rsi": 49.0,
+   "ret5": -1.87
   },
   {
-   "sym": "CYIENT",
-   "name": "Cyient Ltd.",
-   "industry": "Information Technology",
-   "exp_net": -0.06,
-   "chance_5pct": 25.9,
-   "close": 1400.1,
+   "sym": "ENRIN",
+   "name": "Siemens Energy India Ltd.",
+   "industry": "Capital Goods",
+   "exp_net": -0.88,
+   "chance_5pct": 19.5,
+   "close": 3336.9,
    "growth": false,
    "event": "",
    "reasons": [
-    "share of stocks above their 50-day EMA",
-    "Nifty RSI",
-    "daily range (ATR %)"
+    "years of rising profit",
+    "days since last dividend",
+    "net-profit growth (last year)"
    ],
    "revenue": [
-    60159000000.0,
-    71472000000.0,
-    73604000000.0,
-    72682000000.0
+    47596000000.0,
+    78267000000.0,
+    102432000000.0
    ],
    "profit": [
-    5144000000.0,
-    6828000000.0,
-    6157000000.0,
-    4279000000.0
+    6000000000.0,
+    11001000000.0,
+    null
+   ],
+   "years": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 53.7,
+   "ret5": -2.69
+  },
+  {
+   "sym": "MANKIND",
+   "name": "Mankind Pharma Ltd.",
+   "industry": "Healthcare",
+   "exp_net": -1.19,
+   "chance_5pct": 12.4,
+   "close": 2840.8,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "days since last dividend",
+    "share of stocks above their 50-day EMA",
+    "day of the week"
+   ],
+   "revenue": [
+    87494330000.0,
+    102604400000.0,
+    122074400000.0,
+    142776400000.0
+   ],
+   "profit": [
+    12818591000.0,
+    19129000000.0,
+    19909600000.0,
+    19129300000.0
    ],
    "years": [
     "2023",
@@ -227,22 +260,92 @@
     "2025",
     "2026"
    ],
-   "rsi": 54.5,
-   "ret5": -4.84
+   "rsi": 64.7,
+   "ret5": 0.29
+  },
+  {
+   "sym": "INDIGO",
+   "name": "InterGlobe Aviation Ltd.",
+   "industry": "Services",
+   "exp_net": -1.2,
+   "chance_5pct": 14.9,
+   "close": 5293.0,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "days since last dividend",
+    "share of stocks above their 50-day EMA",
+    "day of the week"
+   ],
+   "revenue": [
+    544464530000.0,
+    689043000000.0,
+    808029000000.0,
+    849619000000.0
+   ],
+   "profit": [
+    -3057890000.0,
+    81725000000.0,
+    72584000000.0,
+    -23919000000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 37.7,
+   "ret5": -5.18
+  },
+  {
+   "sym": "ASTERDM",
+   "name": "Aster DM Quality Care Ltd.",
+   "industry": "Healthcare",
+   "exp_net": -1.21,
+   "chance_5pct": 21.4,
+   "close": 869.1,
+   "growth": false,
+   "event": "",
+   "reasons": [
+    "days since last dividend",
+    "share of stocks above their 50-day EMA",
+    "net-profit growth (last year)"
+   ],
+   "revenue": [
+    29940500000.0,
+    36989000000.0,
+    41384600000.0,
+    46432200000.0
+   ],
+   "profit": [
+    4249100000.0,
+    1292800000.0,
+    53778300000.0,
+    3881400000.0
+   ],
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rsi": 64.1,
+   "ret5": -1.24
   },
   {
    "sym": "CUPID",
    "name": "Cupid Ltd.",
    "industry": "Fast Moving Consumer Goods",
-   "exp_net": -0.06,
-   "chance_5pct": 29.0,
+   "exp_net": -1.21,
+   "chance_5pct": 27.9,
    "close": 373.65,
    "growth": true,
    "event": "",
    "reasons": [
-    "Nifty RSI",
+    "days since last dividend",
     "share of stocks above their 50-day EMA",
-    "days since last dividend"
+    "daily range (ATR %)"
    ],
    "revenue": [
     1593272000.0,
@@ -264,185 +367,80 @@
    ],
    "rsi": 38.2,
    "ret5": -15.63
-  },
-  {
-   "sym": "PFOCUS",
-   "name": "Prime Focus Ltd.",
-   "industry": "Media Entertainment & Publication",
-   "exp_net": -0.06,
-   "chance_5pct": 28.0,
-   "close": 244.68,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "share of stocks above their 50-day EMA",
-    "Nifty RSI",
-    "daily range (ATR %)"
-   ],
-   "revenue": [
-    46442600000.0,
-    39505400000.0,
-    35988800000.0,
-    46758100000.0
-   ],
-   "profit": [
-    1472900000.0,
-    -4045400000.0,
-    -3771100000.0,
-    2187400000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 47.4,
-   "ret5": -2.77
-  },
-  {
-   "sym": "CREDITACC",
-   "name": "CreditAccess Grameen Ltd.",
-   "industry": "Financial Services",
-   "exp_net": -0.07,
-   "chance_5pct": 24.2,
-   "close": 882.5,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "Nifty RSI",
-    "share of stocks above their 50-day EMA",
-    "days since last dividend"
-   ],
-   "revenue": [
-    35451200000.0,
-    51666700000.0,
-    57523300000.0,
-    60589200000.0
-   ],
-   "profit": [
-    8260600000.0,
-    14459300000.0,
-    5314000000.0,
-    7776400000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 31.2,
-   "ret5": -5.0
-  },
-  {
-   "sym": "BBOX",
-   "name": "Black Box Ltd.",
-   "industry": "Information Technology",
-   "exp_net": -0.07,
-   "chance_5pct": 28.7,
-   "close": 994.05,
-   "growth": false,
-   "event": "",
-   "reasons": [
-    "share of stocks above their 50-day EMA",
-    "Nifty RSI",
-    "daily range (ATR %)"
-   ],
-   "revenue": [
-    62875600000.0,
-    62815800000.0,
-    59669100000.0,
-    63218500000.0
-   ],
-   "profit": [
-    237000000.0,
-    1376700000.0,
-    2047800000.0,
-    2175200000.0
-   ],
-   "years": [
-    "2023",
-    "2024",
-    "2025",
-    "2026"
-   ],
-   "rsi": 48.9,
-   "ret5": -9.76
   }
  ],
  "data": {
-  "stocks": 486,
+  "stocks": 485,
   "universe": 496,
   "nse_check": {
-   "checked": 486,
+   "checked": 485,
    "fixed": 0,
-   "added": 0,
+   "added": 485,
    "dropped": [],
    "date": "2026-12-28"
   },
-  "fundamentals": 486
+  "fundamentals": 485
  },
  "test": {
   "cut": "2025-09-23",
   "rounds": 30,
-  "thr": -0.0085,
+  "thr": 0.0714,
   "q": 0.9,
   "test": {
-   "n": 495,
-   "hit": 25.7,
-   "avg": -0.19,
-   "pf": 0.89,
-   "t": -1.22,
-   "days": 174
+   "n": 403,
+   "hit": 24.3,
+   "avg": -0.57,
+   "pf": 0.7,
+   "t": -3.26,
+   "days": 141
   },
   "pool": {
-   "n": 137461,
+   "n": 137154,
    "hit": 18.4,
    "avg": -0.41,
    "pf": 0.75,
-   "t": -47.85,
+   "t": -47.83,
    "days": 307
   },
-  "random3_avg": -0.43,
-  "ic": -0.002,
-  "zweek": 0.82,
+  "random3_avg": -0.44,
+  "ic": -0.0001,
+  "zweek": -0.45,
   "growth": {
-   "n": 423,
-   "hit": 21.3,
-   "avg": -0.4,
-   "pf": 0.77,
-   "t": -2.48,
-   "days": 148
+   "n": 333,
+   "hit": 21.9,
+   "avg": -0.38,
+   "pf": 0.78,
+   "t": -2.08,
+   "days": 119
   },
   "years": [
    {
-    "n": 405,
-    "hit": 25.7,
-    "avg": -0.19,
-    "pf": 0.88,
-    "t": -1.09,
-    "days": 135,
+    "n": 366,
+    "hit": 20.5,
+    "avg": -0.55,
+    "pf": 0.69,
+    "t": -3.17,
+    "days": 123,
     "year": 2024,
     "pool_avg": -0.26
    },
    {
-    "n": 393,
-    "hit": 22.4,
-    "avg": -0.21,
-    "pf": 0.87,
-    "t": -1.21,
-    "days": 134,
+    "n": 316,
+    "hit": 24.7,
+    "avg": -0.01,
+    "pf": 0.99,
+    "t": -0.08,
+    "days": 106,
     "year": 2025,
     "pool_avg": -0.3
    },
    {
-    "n": 314,
-    "hit": 24.8,
-    "avg": -0.66,
-    "pf": 0.67,
-    "t": -3.34,
-    "days": 109,
+    "n": 241,
+    "hit": 21.2,
+    "avg": -0.76,
+    "pf": 0.62,
+    "t": -3.5,
+    "days": 85,
     "year": 2026,
     "pool_avg": -0.43
    }
@@ -450,30 +448,30 @@
  },
  "control": {
   "test": {
-   "n": 535,
-   "hit": 23.0,
-   "avg": -0.29,
-   "pf": 0.82,
-   "t": -2.03,
-   "days": 185
+   "n": 539,
+   "hit": 18.6,
+   "avg": -0.57,
+   "pf": 0.66,
+   "t": -4.26,
+   "days": 193
   },
-  "random3_avg": -0.4,
-  "ic": 0.0065
+  "random3_avg": -0.43,
+  "ic": -0.0023
  },
  "date": "2026-12-28",
  "skipped": [],
- "threshold": -0.0085,
+ "threshold": 0.0714,
  "top_features": [
   "share of stocks above their 50-day EMA",
   "Nifty 1-month return",
-  "Nifty RSI",
   "Nifty vs its 50-day EMA",
+  "Nifty RSI",
   "Nifty 1-week return",
   "day of the week",
   "years of rising profit",
   "years of rising revenue",
-  "days since last dividend",
-  "profitable last year"
+  "profitable last year",
+  "days since last dividend"
  ],
- "seconds": 75
+ "seconds": 85
 }
