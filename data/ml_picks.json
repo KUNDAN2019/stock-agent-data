@@ -1,15 +1,14 @@
 {
  "version": "ml-1.0",
- "generated_at": "2027-01-01T02:13:08+05:30",
+ "generated_at": "2027-01-01T02:32:58+05:30",
  "status": "NOT PROVEN",
  "why": [
-  "picks lost money on the unseen days (-0.26% per trade)",
-  "not 0.2%+ better than a random pick (-0.26% vs -0.36%)",
-  "could be luck (t = -2.05, needs 1.5+)",
-  "not better week by week (z = 0.73, needs 1+)",
-  "its ranking barely beats chance (same-day rank correlation 0.0033, needs 0.02+)",
+  "picks lost money on the unseen days (-0.22% per trade)",
+  "not 0.2%+ better than a random pick (-0.22% vs -0.36%)",
+  "could be luck (t = -1.72, needs 1.5+)",
+  "its ranking barely beats chance (same-day rank correlation 0.0014, needs 0.02+)",
   "profitable in only 0 of 3 years",
-  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.26% vs -0.20%) \u2013 no real stock-picking skill"
+  "not 0.2%+ better than a model trained on SHUFFLED answers (-0.22% vs -0.07%) \u2013 no real stock-picking skill"
  ],
  "rules": {
   "entry": "next open",
@@ -26,7 +25,7 @@
    "name": "Rubicon Research Ltd.",
    "industry": "Healthcare",
    "exp_net": -0.92,
-   "chance_5pct": 26.7,
+   "chance_5pct": 26.4,
    "close": 2128.6,
    "growth": false,
    "event": "",
@@ -61,7 +60,7 @@
    "name": "Siemens Energy India Ltd.",
    "industry": "Capital Goods",
    "exp_net": -0.93,
-   "chance_5pct": 19.9,
+   "chance_5pct": 19.8,
    "close": 3318.0,
    "growth": false,
    "event": "",
@@ -128,7 +127,7 @@
    "name": "Billionbrains Garage Ventures Ltd.",
    "industry": "Financial Services",
    "exp_net": -0.95,
-   "chance_5pct": 22.2,
+   "chance_5pct": 22.1,
    "close": 249.0,
    "growth": false,
    "event": "",
@@ -163,7 +162,7 @@
    "name": "LG Electronics India Ltd.",
    "industry": "Consumer Durables",
    "exp_net": -0.96,
-   "chance_5pct": 15.0,
+   "chance_5pct": 14.8,
    "close": 1668.4,
    "growth": false,
    "event": "",
@@ -233,7 +232,7 @@
    "name": "Tejas Networks Ltd.",
    "industry": "Telecommunication",
    "exp_net": -1.26,
-   "chance_5pct": 27.7,
+   "chance_5pct": 28.1,
    "close": 402.3,
    "growth": false,
    "event": "",
@@ -268,7 +267,7 @@
    "name": "Aster DM Quality Care Ltd.",
    "industry": "Healthcare",
    "exp_net": -1.29,
-   "chance_5pct": 21.9,
+   "chance_5pct": 22.1,
    "close": 857.7,
    "growth": false,
    "event": "",
@@ -303,7 +302,7 @@
    "name": "InterGlobe Aviation Ltd.",
    "industry": "Services",
    "exp_net": -1.3,
-   "chance_5pct": 13.9,
+   "chance_5pct": 13.8,
    "close": 5385.0,
    "growth": false,
    "event": "",
@@ -338,7 +337,7 @@
    "name": "Piramal Pharma Ltd.",
    "industry": "Healthcare",
    "exp_net": -1.31,
-   "chance_5pct": 22.2,
+   "chance_5pct": 22.4,
    "close": 270.42,
    "growth": false,
    "event": "",
@@ -384,15 +383,15 @@
  "test": {
   "cut": "2025-09-26",
   "rounds": 30,
-  "thr": -0.1871,
+  "thr": -0.1872,
   "q": 0.9,
   "test": {
-   "n": 702,
-   "hit": 23.9,
-   "avg": -0.26,
-   "pf": 0.84,
-   "t": -2.05,
-   "days": 239
+   "n": 730,
+   "hit": 24.7,
+   "avg": -0.22,
+   "pf": 0.87,
+   "t": -1.72,
+   "days": 251
   },
   "pool": {
    "n": 137262,
@@ -403,44 +402,44 @@
    "days": 307
   },
   "random3_avg": -0.36,
-  "ic": 0.0033,
-  "zweek": 0.73,
+  "ic": 0.0014,
+  "zweek": 1.0,
   "growth": {
-   "n": 661,
-   "hit": 20.6,
-   "avg": -0.4,
-   "pf": 0.76,
-   "t": -3.19,
-   "days": 226
+   "n": 668,
+   "hit": 20.5,
+   "avg": -0.36,
+   "pf": 0.78,
+   "t": -2.89,
+   "days": 229
   },
   "years": [
    {
-    "n": 544,
-    "hit": 17.8,
-    "avg": -0.62,
-    "pf": 0.65,
-    "t": -4.52,
-    "days": 183,
+    "n": 541,
+    "hit": 19.2,
+    "avg": -0.59,
+    "pf": 0.67,
+    "t": -4.2,
+    "days": 182,
     "year": 2024,
     "pool_avg": -0.26
    },
    {
-    "n": 579,
-    "hit": 24.4,
-    "avg": -0.28,
-    "pf": 0.83,
-    "t": -2.02,
-    "days": 197,
+    "n": 584,
+    "hit": 21.9,
+    "avg": -0.39,
+    "pf": 0.78,
+    "t": -2.81,
+    "days": 200,
     "year": 2025,
     "pool_avg": -0.3
    },
    {
-    "n": 485,
-    "hit": 20.8,
-    "avg": -0.54,
-    "pf": 0.7,
-    "t": -3.6,
-    "days": 172,
+    "n": 468,
+    "hit": 22.2,
+    "avg": -0.52,
+    "pf": 0.72,
+    "t": -3.32,
+    "days": 166,
     "year": 2026,
     "pool_avg": -0.43
    }
@@ -448,24 +447,24 @@
  },
  "control": {
   "test": {
-   "n": 664,
-   "hit": 19.6,
-   "avg": -0.2,
-   "pf": 0.87,
-   "t": -1.56,
-   "days": 229
+   "n": 604,
+   "hit": 18.4,
+   "avg": -0.07,
+   "pf": 0.95,
+   "t": -0.51,
+   "days": 210
   },
   "random3_avg": -0.41,
-  "ic": -0.0002
+  "ic": -0.0013
  },
  "date": "2026-12-31",
  "skipped": [],
- "threshold": -0.1871,
+ "threshold": -0.1872,
  "top_features": [
   "share of stocks above their 50-day EMA",
   "Nifty 1-month return",
-  "Nifty RSI",
   "Nifty vs its 50-day EMA",
+  "Nifty RSI",
   "Nifty 1-week return",
   "day of the week",
   "years of rising revenue",
@@ -473,5 +472,5 @@
   "profitable last year",
   "days since last dividend"
  ],
- "seconds": 67
+ "seconds": 71
 }
